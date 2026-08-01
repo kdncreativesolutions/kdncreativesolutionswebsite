@@ -1,11 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import work1 from "@/assets/work-1.jpg";
-import work2 from "@/assets/work-2.jpg";
-import work3 from "@/assets/work-3.jpg";
-import work4 from "@/assets/work-4.jpg";
-import work5 from "@/assets/work-5.jpg";
-import work6 from "@/assets/work-6.jpg";
+import { useState, useEffect } from "react";
+import {
+  ArrowUpRight,
+  Sparkles,
+  ChevronLeft,
+  AlertCircle,
+  CheckCircle,
+  Globe,
+  Instagram,
+  Facebook,
+  MapPin,
+  Briefcase,
+  Calendar,
+  Play,
+  TrendingUp,
+  Wallet,
+  Timer,
+  Target,
+  MessageSquare,
+  FileText,
+  Lightbulb,
+  Users,
+  Trophy
+} from "lucide-react";
+import workHero from "@/assets/work-hero.png";
+import samvadcare from "@/assets/samvadd-care.jpeg";
+import act from "@/assets/act.png";
+import kaya from "@/assets/kaya.png";
+import dapatel from "@/assets/DA-patel.jpeg";
+import sapatel from "@/assets/SA-patel.jpeg";
+import pateltraders from "@/assets/Patel-traders.jpeg";
+import astrorudrax from "@/assets/astrorudrax.jpeg";
+import school from "@/assets/school.jpeg";
+import fitbee from "@/assets/fitbee.jpeg";
+import kiddos from "@/assets/kiddos.jpeg";
+import jims from "@/assets/jims.png";
+import aht from "@/assets/aht.png";
+import { FadeIn } from "@/components/ui/fade-in";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -22,67 +53,1281 @@ export const Route = createFileRoute("/portfolio")({
 });
 
 const items = [
-  { img: work1, title: "Meridian Realty", cat: "Website · Real Estate" },
-  { img: work2, title: "Atelier Fold", cat: "E-commerce · Fashion" },
-  { img: work3, title: "Northline Studio", cat: "Branding · Identity" },
-  { img: work4, title: "Pulse Analytics", cat: "Web App · SaaS" },
-  { img: work5, title: "Casa Nera", cat: "Marketing · Restaurant" },
-  { img: work6, title: "Apex Motors", cat: "Website · Automotive" },
+  {
+    id: "aht-homes",
+    img: aht,
+    title: "AHT Homes",
+    category: "Construction & Custom Home Building",
+    cat: "Construction & Custom Home Building · Sydney, NSW, Australia",
+    location: "Sydney, NSW, Australia",
+    industry: "Custom Home Builder",
+    duration: "Social Media Marketing",
+    description: "Helping AHT Homes strengthen its digital presence through strategic social media marketing, premium content creation, and brand storytelling that builds trust with future homeowners across Australia.",
+    services: [
+      "Social Media Management",
+      "Content Strategy",
+      "Creative Post Design",
+      "Reels Strategy",
+      "Brand Identity",
+      "Meta Marketing Support",
+      "Community Growth",
+      "Performance Reporting"
+    ],
+    challenge: "AHT Homes delivers high-quality custom homes, renovations, and extensions, but their social media presence needed to better reflect the premium quality of their work. The objective was to establish a consistent visual identity, showcase completed projects, educate potential homeowners, and build trust through engaging content that resonates with families planning their dream homes.",
+    whatWeDid: "KDN Creative Solutions developed a tailored social media marketing strategy designed specifically for the residential construction industry. We created a premium visual identity, planned content around completed projects, custom home journeys, renovation transformations, construction insights, and client-focused storytelling. Every creative was designed to reinforce the AHT Homes brand while increasing engagement, improving brand recognition, and encouraging enquiry-driven interactions.",
+    resultsText: "Our strategy ensures every post communicates professionalism, craftsmanship, and the quality homeowners can expect from AHT Homes. Delivered 180+ creative assets and published 144+ reels over 12 months of social media management.",
+    metrics: [
+      { val: "180+", label: "Creative Assets Delivered", icon: FileText },
+      { val: "144+", label: "Reels Published", icon: Play },
+      { val: "12 Months", label: "Social Media Management", icon: Timer },
+      { val: "100%", label: "Brand Consistency", icon: Target }
+    ],
+    samples: [
+      { type: "Premium Social Media Designs", title: "Designed visually appealing posts using modern layouts, premium typography, and high-quality imagery that reflects the excellence of AHT Homes." },
+      { type: "Reels Strategy", title: "Planned engaging short-form videos showcasing project progress, completed homes, behind-the-scenes construction, before-and-after transformations, and builder insights." },
+      { type: "Content Calendar", title: "Developed a structured monthly content plan balancing educational, promotional, inspirational, and trust-building content for consistent audience engagement." }
+    ],
+    strategySteps: [
+      { title: "Brand Positioning", desc: "Established a premium social media presence that communicates quality craftsmanship, transparency, and trust." },
+      { title: "Content Strategy", desc: "Created content pillars focused on custom home builds, renovations, extensions, progress, design tips, and stories." },
+      { title: "Creative Direction", desc: "Developed a consistent visual identity featuring elegant layouts, premium colour palettes, and branded templates." },
+      { title: "Audience Engagement", desc: "Planned content designed to encourage saves, shares, comments, and enquiries through educational posts." },
+      { title: "Lead Generation Support", desc: "Created conversion-focused creatives with strong calls-to-action encouraging consultations and project quotes." },
+      { title: "Performance Optimisation", desc: "Implemented a structured schedule and ongoing performance reviews to refine strategy based on behavior." }
+    ],
+    tools: [
+      "Meta Business Suite",
+      "Instagram",
+      "Facebook",
+      "Canva Pro",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Meta Ads Manager",
+      "Google Drive"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions has elevated our social media presence with professional creatives, strategic content planning, and a consistent brand identity that truly reflects the quality of our homes.",
+      author: "AHT Homes Team",
+      role: "Client"
+    },
+    links: {
+      website: "https://ahthomes.com.au",
+      instagram: "https://instagram.com/ahthomes",
+      facebook: "https://facebook.com/ahthomes"
+    }
+  },
+  {
+    id: "patel-traders",
+    img: pateltraders,
+    title: "Patel Traders",
+    category: "Website Development & Digital Marketing",
+    cat: "Educational Supplies & Trading · Gujarat, India",
+    location: "Gujarat, India",
+    industry: "Educational Supplies & Trading",
+    duration: "Website Completed in 20 Days · Ongoing Digital Marketing",
+    description: "A complete digital transformation for Patel Traders, combining a modern business website with strategic digital marketing to increase online visibility, showcase educational products, and generate quality business enquiries from schools, colleges, and institutions.",
+    services: [
+      "Website Design",
+      "Website Development",
+      "UI/UX Design",
+      "Product Catalogue Development",
+      "Meta Ads Management",
+      "Social Media Management",
+      "Creative Design",
+      "Content Marketing",
+      "Lead Generation",
+      "Performance Marketing",
+      "Brand Strategy"
+    ],
+    challenge: "Patel Traders needed more than just a website. The company required a professional digital presence capable of showcasing hundreds of educational products while also attracting schools, colleges, coaching institutes, and educational organisations through strategic online marketing. The objective was to build brand credibility, improve visibility, and generate consistent business enquiries.",
+    whatWeDid: "KDN Creative Solutions designed and developed a modern business website featuring organised product categories, responsive layouts, enquiry forms, and an intuitive user experience. Alongside the website launch, we implemented an ongoing digital marketing strategy that includes Meta advertising, social media management, creative content, and performance marketing to increase brand awareness and generate qualified leads.",
+    resultsText: "The website has provided Patel Traders with a strong professional online presence, making it easier for customers to browse products and submit enquiries. Through continuous digital marketing efforts, the brand has increased its online visibility, strengthened customer engagement, and established a scalable foundation for long-term business growth.",
+    metrics: [
+      { val: "500+", label: "Educational Supplies Products", icon: FileText },
+      { val: "20 Days", label: "Website Design to Launch", icon: Timer },
+      { val: "Ongoing", label: "Digital Marketing Campaigns", icon: Users },
+      { val: "95+", label: "Website Performance Score", icon: TrendingUp }
+    ],
+    samples: [
+      { type: "Business Website", title: "Designed and developed a responsive website showcasing educational supplies, laboratory products, and institutional solutions." },
+      { type: "Product Catalogue", title: "Created structured product pages allowing customers to easily browse multiple categories and request quotations." },
+      { type: "Social Media Marketing", title: "Designed engaging creatives and managed social media campaigns to improve brand visibility and audience engagement." },
+      { type: "Meta Advertising", title: "Executed targeted advertising campaigns focused on increasing product awareness, generating enquiries, and reaching educational institutions." }
+    ],
+    strategySteps: [
+      { title: "Website Strategy", desc: "Built a professional business website focused on user experience, product presentation, and enquiry generation." },
+      { title: "Brand Positioning", desc: "Established a consistent digital identity across the website and social media platforms." },
+      { title: "Performance Marketing", desc: "Launched Meta Ads campaigns targeting schools, colleges, educational institutions, and wholesale buyers." },
+      { title: "Content Strategy", desc: "Created product-focused creatives and informative content to increase customer engagement and brand awareness." },
+      { title: "Continuous Optimisation", desc: "Regularly analyse campaign performance, optimise creatives, and improve website performance to maximise enquiry generation." }
+    ],
+    tools: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Figma",
+      "Meta Business Suite",
+      "Meta Ads Manager",
+      "Canva",
+      "Google Analytics",
+      "Google Search Console"
+    ],
+    testimonial: {
+      quote: "KDN gave our business a proper online presence. Customers can now find us easily and contact us directly through the website.",
+      author: "Patel Traders Team",
+      role: "Managing Director"
+    },
+    links: {
+      website: "https://www.pateltradersguj.in",
+      instagram: "",
+      facebook: ""
+    }
+  },
+  {
+    id: "astrorudrax",
+    img: astrorudrax,
+    title: "Astrorudrax",
+    category: "Wellness & Spiritual Services",
+    cat: "Wellness & Spiritual Services · Australia",
+    location: "Australia",
+    industry: "Wellness & Spiritual Services",
+    duration: "Website Completed in 10 Days · Digital Marketing: Ongoing",
+    description: "From launching a brand-new website to creating a complete digital marketing ecosystem, we helped Astrorudrax establish a professional online presence, attract qualified enquiries, and build long-term credibility through strategic branding, Meta Ads, Google Business Profile optimisation, and performance-driven marketing.",
+    services: [
+      "Brand Strategy",
+      "Website Design & Development",
+      "Meta Ads Campaigns",
+      "Google Business Profile Optimisation",
+      "Digital Marketing Strategy",
+      "Content & Creative Direction",
+      "Social Media Setup",
+      "Lead Generation"
+    ],
+    challenge: "Astrorudrax was a newly established astrology brand with no digital presence. The business needed a professional identity, a conversion-focused website, and a marketing strategy capable of building trust while generating consistent enquiries in a competitive niche.",
+    whatWeDid: "We designed and developed a premium SEO-friendly website, built a professional brand identity and digital presence, optimised the Google Business Profile for local visibility, planned and executed high-performing Meta Ads campaigns, developed lead generation and conversion strategies, created content direction for social media growth, and implemented tracking and performance optimisation.",
+    resultsText: "Professional website launched successfully, increased online visibility across Google and Meta, generated consistent enquiries through paid advertising, and built strong brand credibility and customer trust.",
+    metrics: [
+      { val: "+110%", label: "Online Visibility", icon: TrendingUp },
+      { val: "300+", label: "Website Visitors", icon: Users },
+      { val: "60+", label: "Days Growth Campaign", icon: Timer },
+      { val: "300+", label: "Qualified Leads Generated", icon: Target }
+    ],
+    samples: [
+      { type: "Premium Business Website", title: "A fast, responsive, SEO-optimised website designed to convert visitors into consultation enquiries." },
+      { type: "Meta Ads Campaigns", title: "Targeted campaigns focused on generating high-quality leads while maintaining efficient ad spend." },
+      { type: "Google Business Profile", title: "Optimised listing with accurate business information, service optimisation, and improved local search visibility." }
+    ],
+    strategySteps: [
+      { title: "Website Development", desc: "Designed and built a fast, responsive, SEO-optimized business website." },
+      { title: "Digital Marketing Strategy", desc: "Developed a comprehensive launch plan integrating social content and paid ads." },
+      { title: "Meta Advertising", desc: "Ran targeted campaigns designed to attract interest in spiritual readings." },
+      { title: "Google Business Optimisation", desc: "Corrected local profile keywords, listing photos, and patient reviews." },
+      { title: "Brand Positioning", desc: "Established a consistent trust-focused messaging across all profiles." }
+    ],
+    tools: [
+      "Website Development",
+      "Meta Ads Manager",
+      "Google Business Profile",
+      "Google Analytics",
+      "Adobe",
+      "Meta Business Suite",
+      "Google Search Console"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions gave us a content playbook that instantly changed how we get bookings. The script guidelines and DM funnel saved us hours of manual typing.",
+      author: "Astrorudrax Team",
+      role: "Founder & Lead Astrologer"
+    },
+    links: {
+      website: "https://astrorudrax.com",
+      instagram: "https://instagram.com/astrorudrax",
+      facebook: "https://facebook.com/astrorudrax"
+    }
+  },
+  {
+    id: "act-roadside-mechanics",
+    img: act,
+    title: "ACT Roadside Mechanics",
+    category: "Automotive & Local Services",
+    cat: "Mobile Mechanic & Roadside Assistance · Canberra, ACT, Australia",
+    location: "Canberra, ACT, Australia",
+    industry: "Mobile Mechanic & Roadside Assistance",
+    duration: "90-Day Digital Growth Project",
+    description: "Helping a Canberra-based mobile mechanic business increase online visibility through a high-performing website, local SEO, Meta Ads, Google Ads strategy, and a complete digital marketing roadmap designed to generate more calls and bookings.",
+    services: [
+      "Website Design & Development",
+      "Local SEO",
+      "Google Ads Strategy",
+      "Meta Ads Campaign",
+      "Content Strategy",
+      "Social Media Marketing",
+      "Branding",
+      "Performance Tracking"
+    ],
+    challenge: "ACT Roadside Mechanics needed more than just a website—they needed a digital presence that could consistently generate local enquiries. Their online visibility was limited, advertising lacked a clear strategy, and there was no structured SEO or conversion tracking in place. Without a unified marketing approach, it was difficult to attract customers searching for emergency roadside assistance, mobile mechanic services, or vehicle repairs across Canberra.",
+    whatWeDid: "KDN Creative Solutions delivered a complete digital growth strategy tailored specifically for a local automotive business. We designed and developed a modern, mobile-friendly website focused on user experience and lead generation. Alongside the website, we created a comprehensive local SEO strategy targeting high-intent Canberra search terms, planned Google Ads and Meta Ads campaigns, implemented conversion tracking, and developed a 90-day content roadmap to strengthen the client's online presence across multiple digital channels. The result is a scalable marketing foundation built to generate consistent enquiries and support long-term business growth.",
+    resultsText: "A scalable marketing foundation built to generate consistent enquiries and support long-term business growth, achieving a +300% increase in website traffic and over 150+ qualified customer enquiries.",
+    metrics: [
+      { val: "+300%", label: "Increase in Website Traffic", icon: TrendingUp },
+      { val: "150+", label: "Qualified Customer Enquiries", icon: Target },
+      { val: "90 Days", label: "Digital Growth Roadmap", icon: Timer },
+      { val: "4+", label: "Marketing Channels Managed", icon: Briefcase }
+    ],
+    samples: [
+      { type: "Website", title: "Designed a professional, responsive website optimized for mobile users, fast loading speeds, and enquiry conversions." },
+      { type: "Social Media", title: "Created engaging automotive content including promotional graphics, educational posts, customer-focused campaigns, and branded visuals." },
+      { type: "Marketing Strategy", title: "Prepared a structured 90-day digital marketing plan covering SEO, Google Ads, Meta Ads, content marketing, and business growth initiatives." }
+    ],
+    strategySteps: [
+      { title: "Local SEO Foundation", desc: "Performed keyword research focused on Canberra mobile mechanic and roadside assistance searches, optimizing website structure and content for higher local rankings." },
+      { title: "Website Conversion Optimization", desc: "Designed clear service pages, prominent call-to-actions, click-to-call functionality, enquiry forms, and trust-building elements to improve conversion rates." },
+      { title: "Google Ads Planning", desc: "Developed a search campaign strategy targeting customers actively searching for emergency roadside assistance, vehicle repairs, battery replacement, brake repairs, logbook servicing, and mobile mechanic services throughout Canberra." },
+      { title: "Meta Advertising Strategy", desc: "Created audience targeting, campaign planning, creative direction, and lead generation strategies to increase local brand awareness and enquiries." },
+      { title: "Content Marketing Roadmap", desc: "Produced a detailed content strategy including educational posts, maintenance tips, promotional campaigns, customer stories, reels, and seasonal marketing ideas for consistent engagement." },
+      { title: "Analytics & Performance Tracking", desc: "Configured tracking recommendations to measure enquiries, phone calls, website interactions, and campaign performance for future optimization." }
+    ],
+    tools: [
+      "WordPress",
+      "Elementor Pro",
+      "Google Business Profile",
+      "Google Ads",
+      "Google Analytics 4",
+      "Google Search Console",
+      "Meta Ads Manager",
+      "Meta Business Suite",
+      "Canva",
+      "Figma",
+      "Cloudflare"
+    ],
+    testimonial: {
+      quote: "Working with KDN Creative Solutions gave our business a clear digital direction. From website development to SEO and marketing strategy, everything was professionally planned with our long-term growth in mind. We now have a strong foundation to attract more customers across Canberra.",
+      author: "ACT Roadside Mechanics",
+      role: "Client"
+    },
+    links: {
+      website: "https://actroadsidemechanics.com.au",
+      instagram: "https://instagram.com/actroadsidemechanics",
+      facebook: "https://facebook.com/actroadsidemechanics"
+    }
+  },
+  {
+    id: "kaya-driving-school",
+    img: kaya,
+    title: "KAYA Driving School",
+    category: "Automotive & Local Services",
+    cat: "Driving School & Driver Education · Canberra, Australia",
+    location: "Canberra, Australia",
+    industry: "Driving School & Driver Education",
+    duration: "Website Completed in 10 Days · Digital Marketing: Ongoing",
+    description: "KAYA Driving School partnered with KDN Creative Solutions from the very beginning to build a strong digital foundation. We developed a premium website, established their online presence, optimised their Google Business Profile, and executed high-performing Google Ads and Meta Ads campaigns that helped the business achieve top Google Ads rankings and generate consistent student enquiries across Canberra.",
+    services: [
+      "Brand Strategy",
+      "Website Design & Development",
+      "Google Ads Management",
+      "Meta Ads Campaigns",
+      "Google Business Profile Optimisation",
+      "Local SEO Strategy",
+      "Digital Marketing Strategy",
+      "Lead Generation",
+      "Social Media Setup"
+    ],
+    challenge: "KAYA Driving School was launching as a brand-new business in the competitive Canberra market. The objective was to build a trusted brand, establish a professional online presence, and generate consistent driving lesson bookings from day one.",
+    whatWeDid: "We designed and developed a premium, mobile-friendly website, created a professional brand identity and online presence, optimised the Google Business Profile for local visibility, launched high-converting Google Ads campaigns, managed Meta Ads to generate quality student enquiries, implemented Local SEO strategies, built a scalable lead generation system, and continuously monitored and optimised campaign performance.",
+    resultsText: "Achieved top Google Ads rankings for high-intent keywords, generated consistent, high-quality student enquiries, increased website traffic and booking conversions, and strengthened local visibility through Google Business Profile.",
+    metrics: [
+      { val: "#1", label: "Top Google Ads Position", icon: TrendingUp },
+      { val: "500+", label: "Qualified Student Leads", icon: Users },
+      { val: "40%+", label: "Increase in Enquiries", icon: Target },
+      { val: "Top", label: "Local Google Business Visibility", icon: Globe }
+    ],
+    samples: [
+      { type: "Premium Business Website", title: "Designed to build trust and convert visitors into lesson bookings." },
+      { type: "Google Ads Campaigns", title: "Optimised search campaigns delivering top ad placements and quality leads." },
+      { type: "Meta Ads Campaigns", title: "Facebook and Instagram campaigns focused on awareness and student enquiries." },
+      { type: "Google Business Profile", title: "Fully optimised profile to improve local search visibility and credibility." }
+    ],
+    strategySteps: [
+      { title: "Website Development", desc: "Designed and built a mobile-friendly premium site with conversion-focused booking CTAs." },
+      { title: "Google Ads Optimisation", desc: "Constructed search campaigns targeting high-intent local driving lesson queries." },
+      { title: "Meta Advertising", desc: "Developed targeted social campaigns on Facebook/Instagram to build local awareness." },
+      { title: "Google Business Profile Optimisation", desc: "Secured high local listings by updating details, categories, and reviews." },
+      { title: "Local SEO Strategy", desc: "Structured on-page keywords and listings metadata for top search ranking." },
+      { title: "Lead Generation System", desc: "Implemented contact pathways to nurture enquiries from first-click to booking." }
+    ],
+    tools: [
+      "Google Ads",
+      "Meta Ads Manager",
+      "Google Business Profile",
+      "Google Analytics",
+      "Google Search Console",
+      "Adobe",
+      "Meta Business Suite"
+    ],
+    testimonial: {
+      quote: "We were spending a lot of money on Google without knowing where it went. KDN cleaned up our account and got us a steady flow of local student bookings.",
+      author: "KAYA Driving School",
+      role: "Director"
+    },
+    links: {
+      website: "https://kayadrivingschool.com.au",
+      instagram: "https://instagram.com/kayadrivingschool",
+      facebook: "https://facebook.com/kayadrivingschool"
+    }
+  },
+  {
+    id: "samvaad-care",
+    img: samvadcare,
+    title: "Samvaad Care",
+    category: "Healthcare & Mental Wellness",
+    cat: "Mental Health & Wellness · India",
+    location: "India",
+    industry: "Mental Health & Wellness",
+    duration: "Ongoing Digital Growth Partnership",
+    description: "Partnering with a modern mental wellness platform to build a strong digital foundation through branding, content strategy, website optimization, and performance marketing designed to increase awareness and app engagement.",
+    services: [
+      "Digital Marketing Strategy",
+      "Social Media Management",
+      "Meta Ads Strategy",
+      "Website Audit & Optimization",
+      "Content Strategy",
+      "Brand Identity",
+      "Creative Design",
+      "Performance Marketing"
+    ],
+    challenge: "Samvaad Care is building a trusted platform that makes mental healthcare more accessible through professional therapy and emotional wellness support. As a growing brand, the challenge was to establish a consistent digital presence, educate audiences about mental health, strengthen brand awareness, and create a marketing strategy capable of driving long-term user engagement and app adoption.",
+    whatWeDid: "KDN Creative Solutions partnered with Samvaad Care to create a scalable digital marketing foundation focused on awareness, trust, and sustainable growth. Our team developed a complete marketing strategy covering content planning, social media management, creative design, Meta Ads planning, website improvement recommendations, and audience engagement. We also created a structured content roadmap designed to educate users, reduce the stigma around mental health, and build meaningful connections across digital platforms. The strategy is designed to help Samvaad Care grow its online community while supporting future app downloads and user acquisition campaigns.",
+    resultsText: "A structured growth strategy roadmap that planned 50+ content ideas and created a multi-channel digital marketing strategy for an ongoing growth partnership.",
+    metrics: [
+      { val: "90 Days", label: "Growth Strategy Roadmap", icon: Timer },
+      { val: "50+", label: "Content Ideas Planned", icon: FileText },
+      { val: "Multi-Channel", label: "Digital Marketing Strategy", icon: Target },
+      { val: "Ongoing", label: "Growth Partnership", icon: Users }
+    ],
+    samples: [
+      { type: "Brand Content", title: "Designed clean, calming, and informative social media creatives aligned with the brand's mission of making mental healthcare approachable and accessible." },
+      { type: "Content Strategy", title: "Developed educational content pillars including emotional wellness, therapy awareness, self-care, workplace mental health, anxiety, stress management, and community engagement." },
+      { type: "Performance Marketing", title: "Planned audience-focused Meta Ads campaigns to increase brand awareness, drive website traffic, and support future app download objectives." }
+    ],
+    strategySteps: [
+      { title: "Brand Positioning", desc: "Created a digital communication strategy focused on trust, empathy, education, and accessibility to strengthen Samvaad Care's online identity." },
+      { title: "Content Marketing Roadmap", desc: "Built a structured 90-day content calendar featuring educational posts, reels, awareness campaigns, expert insights, mental wellness tips, testimonials, and engagement-focused content." },
+      { title: "Meta Ads Strategy", desc: "Designed campaign structures targeting users interested in mental wellness, therapy, emotional health, stress management, and self-care with objectives focused on awareness and engagement." },
+      { title: "Website Experience Review", desc: "Provided recommendations to improve user experience, strengthen conversion opportunities, optimize content structure, and support future SEO growth." },
+      { title: "Creative Direction", desc: "Established a consistent visual style using calming colors, clean layouts, modern typography, and emotionally relatable imagery that reflects the brand's mission." },
+      { title: "Digital Growth Framework", desc: "Created a scalable marketing plan covering organic content, paid advertising, campaign optimization, audience nurturing, and long-term brand growth." }
+    ],
+    tools: [
+      "Meta Ads Manager",
+      "Instagram",
+      "Facebook",
+      "Canva",
+      "Figma",
+      "Google Analytics 4",
+      "Google Search Console",
+      "Photoshop",
+      "Notion",
+      "Google Workspace"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions has helped us establish a clear digital marketing direction with thoughtful content planning, creative strategy, and a structured roadmap aligned with our vision of making mental healthcare more accessible.",
+      author: "Samvaad Care Team",
+      role: "Client"
+    },
+    links: {
+      website: "https://samvaadcare.com",
+      instagram: "https://instagram.com/samvaadcare",
+      facebook: "https://facebook.com/samvaadcare"
+    }
+  },
+  {
+    id: "jims-flooring",
+    img: jims,
+    title: "Jim's Flooring",
+    category: "Home Improvement & Flooring",
+    cat: "Flooring & Home Improvement · Australia",
+    location: "Australia",
+    industry: "Flooring & Home Improvement",
+    duration: "Ongoing Digital Marketing Campaign",
+    description: "Helping an Australian flooring company generate more qualified enquiries through high-performing Meta Ads campaigns, audience targeting, and strategic digital marketing designed to increase brand awareness, customer enquiries, and business growth.",
+    services: [
+      "Meta Ads Management",
+      "Lead Generation Campaigns",
+      "Marketing Strategy",
+      "Audience Research & Targeting",
+      "Campaign Optimisation",
+      "Creative Strategy",
+      "Performance Tracking",
+      "Business Growth Consulting"
+    ],
+    challenge: "Jim's Flooring wanted to generate more qualified flooring enquiries while improving the performance of their online advertising. Their business needed a structured Meta Ads strategy capable of reaching homeowners actively looking for flooring solutions while maximising advertising return on investment and increasing overall brand visibility across Australia.",
+    whatWeDid: "KDN Creative Solutions developed a data-driven performance marketing strategy focused on lead generation and business growth. We researched the ideal customer audience, built high-converting Meta Ads campaigns, optimised creative assets, refined audience targeting, and continuously monitored campaign performance to improve lead quality and reduce acquisition costs. Every campaign was designed to drive enquiries while strengthening the brand's online presence.",
+    resultsText: "A structured performance marketing campaign that drove a +250% increase in qualified leads and over 100+ customer enquiries across multiple optimised campaigns.",
+    metrics: [
+      { val: "+250%", label: "Increase in Qualified Leads", icon: TrendingUp },
+      { val: "100+", label: "Customer Enquiries Generated", icon: Target },
+      { val: "Ongoing", label: "Performance Marketing Campaign", icon: Timer },
+      { val: "3+", label: "Marketing Campaigns Optimised", icon: Briefcase }
+    ],
+    samples: [
+      { type: "Meta Ads Campaigns", title: "Created conversion-focused Facebook and Instagram campaigns targeting homeowners interested in flooring installation, renovation, and replacement services." },
+      { type: "Creative Strategy", title: "Designed compelling ad creatives, persuasive copywriting, and strong call-to-actions that encouraged users to enquire about flooring solutions." },
+      { type: "Marketing Strategy", title: "Developed a scalable digital marketing roadmap focused on increasing qualified leads, improving campaign performance, and supporting long-term business growth." }
+    ],
+    strategySteps: [
+      { title: "Audience Research", desc: "Identified high-intent audiences based on demographics, interests, homeowner behaviour, renovation activity, and purchasing intent." },
+      { title: "Meta Advertising", desc: "Created multiple campaign structures focused on lead generation, retargeting, and brand awareness while continuously optimising for higher conversion rates." },
+      { title: "Campaign Optimisation", desc: "Regularly monitored campaign performance, tested creatives, refined audience segments, and adjusted budgets to maximise return on ad spend." },
+      { title: "Lead Generation Strategy", desc: "Implemented a structured enquiry funnel designed to increase lead quality while reducing cost per enquiry." },
+      { title: "Performance Reporting", desc: "Tracked campaign metrics including reach, engagement, leads, click-through rate, and overall advertising performance for ongoing optimisation." }
+    ],
+    tools: [
+      "Meta Ads Manager",
+      "Meta Business Suite",
+      "Facebook Lead Forms",
+      "Canva",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "Google Business Profile",
+      "Microsoft Clarity"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions helped us build a structured marketing strategy that consistently generates quality flooring enquiries. Their Meta Ads expertise and ongoing campaign optimisation have significantly improved our online visibility and business growth.",
+      author: "Jim's Flooring",
+      role: "Client"
+    },
+    links: {
+      website: "https://jimsflooring.com.au",
+      instagram: "https://instagram.com/jimsflooring",
+      facebook: "https://facebook.com/jimsflooring"
+    }
+  },
+  {
+    id: "kiddos-style",
+    img: kiddos,
+    title: "Kiddos Style",
+    category: "Fashion & Retail",
+    cat: "Kids Fashion & Retail · Gujarat, India",
+    location: "Gujarat, India",
+    industry: "Kids Fashion & Retail",
+    duration: "Ongoing Digital Marketing",
+    description: "Kiddos Style partnered with KDN Creative Solutions to strengthen its digital presence and attract more customers through a results-driven marketing strategy. We established their Google and Meta business platforms, launched targeted Meta Ads campaigns, and developed growth-focused marketing strategies that increased brand awareness, generated quality enquiries, and drove more customers to their kids wear store.",
+    services: [
+      "Meta Business Setup",
+      "Google Business Profile Setup",
+      "Meta Ads Management",
+      "Digital Marketing Strategy",
+      "Lead Generation",
+      "Brand Awareness Campaigns",
+      "Audience Targeting",
+      "Performance Optimisation"
+    ],
+    challenge: "Kiddos Style wanted to increase brand awareness, attract more local customers, and generate consistent enquiries in a competitive retail market. The business also required a professionally configured Google and Meta ecosystem to support paid advertising and long-term digital growth.",
+    whatWeDid: "We configured the Google Business Profile for local search visibility, set up the Meta Business Suite and advertising assets, created high-converting Meta Ads campaigns, developed audience targeting strategies for local customers, planned promotional campaigns to increase store visits, and built a scalable marketing strategy for long-term business growth.",
+    resultsText: "Increased customer enquiries through Meta Ads, expanded local brand awareness across Facebook and Instagram, improved Google Business visibility and credibility, and generated more store visits through targeted campaigns.",
+    metrics: [
+      { val: "3X+", label: "Increase in Customer Enquiries", icon: TrendingUp },
+      { val: "150K+", label: "Local Audience Reached", icon: Users },
+      { val: "45%+", label: "Increase in Store Engagement", icon: Target },
+      { val: "100%", label: "Google & Meta Setup", icon: Globe }
+    ],
+    samples: [
+      { type: "Google Business Profile Setup", title: "Configured and optimised the business profile to improve local search visibility and customer trust." },
+      { type: "Meta Business Setup", title: "Established Meta Business Suite, advertising assets, and campaign tracking." },
+      { type: "Meta Ads Campaigns", title: "Created targeted campaigns to increase enquiries, promote offers, and drive store visits." },
+      { type: "Growth Marketing Strategy", title: "Developed a long-term roadmap combining audience targeting, promotions, and performance optimisation." }
+    ],
+    strategySteps: [
+      { title: "Google Business Optimisation", desc: "Configured and optimised Google Business Profile to improve local search visibility." },
+      { title: "Meta Advertising", desc: "Set up and ran targeted Meta Ads campaigns focused on lead generation and local reach." },
+      { title: "Audience Targeting", desc: "Designed targeted segments for local parents and buyers based on local demographics." },
+      { title: "Promotional Campaigns", desc: "Developed discount offers and seasonal promotions to attract physical store foot traffic." },
+      { title: "Performance Optimisation", desc: "Monitored campaign data to adjust bids, budgets, and creatives for maximum ROI." }
+    ],
+    tools: [
+      "Meta Business Suite",
+      "Meta Ads Manager",
+      "Google Business Profile",
+      "Google Analytics",
+      "Google Search Console"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions helped us build a clear strategy that actually brought more customers to our store. The plan was simple, effective, and perfect for our budget.",
+      author: "Kiddos Style Team",
+      role: "Store Owner"
+    },
+    links: {
+      website: "https://kiddosstyle.com",
+      instagram: "https://instagram.com/kiddosstyle",
+      facebook: "https://facebook.com/kiddosstyle"
+    }
+  },
+  {
+    id: "sujala-patel",
+    img: sapatel,
+    title: "S A Patel",
+    category: "Website Development & Digital Marketing",
+    cat: "Personal Brand & Professional Services · India",
+    location: "India",
+    industry: "Personal Brand & Professional Services",
+    duration: "Website Completed in 21 Days",
+    description: "S A Patel partnered with KDN Creative Solutions to establish a strong online presence through a modern, conversion-focused website and a professionally configured digital marketing foundation. From website development to Google and Meta Business setup, we created everything needed to showcase expertise, build credibility, and support future business growth.",
+    services: [
+      "Website Design",
+      "Website Development",
+      "Personal Branding",
+      "Google Business Profile Setup",
+      "Meta Business Suite Setup",
+      "Meta Pixel Integration",
+      "Contact Form Integration",
+      "Performance Optimisation"
+    ],
+    challenge: "S A Patel required a professional online presence to showcase services, strengthen personal branding, and make it easy for potential clients to connect. The project also required a properly configured Google and Meta ecosystem to support future digital marketing campaigns and business growth.",
+    whatWeDid: "We designed and developed a premium responsive website, created a clean and modern user experience, developed dedicated service and contact pages, integrated enquiry forms for seamless lead generation, configured the Google Business Profile, set up the Meta Business Suite and business assets, installed the Meta Pixel with website tracking, and optimised website speed, performance, and mobile responsiveness.",
+    resultsText: "Successfully launched a modern business website, improved online credibility and brand perception, simplified client enquiries through an optimised contact system, and established Google and Meta platforms for future marketing campaigns.",
+    metrics: [
+      { val: "4+", label: "Custom Website Pages", icon: FileText },
+      { val: "21 Days", label: "Design to Launch", icon: Timer },
+      { val: "90+", label: "Performance Score", icon: TrendingUp },
+      { val: "100%", label: "Google & Meta Business Setup", icon: Target }
+    ],
+    samples: [
+      { type: "Premium Business Website", title: "Designed and developed a responsive, modern website focused on professionalism, user experience, and enquiry generation." },
+      { type: "Google Business Profile Setup", title: "Configured and optimised the business profile to improve visibility and strengthen online credibility." },
+      { type: "Meta Business Setup", title: "Configured Meta Business Suite, Meta Pixel, and essential assets to prepare the business for future advertising campaigns." }
+    ],
+    strategySteps: [
+      { title: "Website Strategy", desc: "Built a responsive personal brand website focused on showcasing services and client contact." },
+      { title: "Personal Branding", desc: "Defined the online visual identity, professional layout, and content tone." },
+      { title: "Google Business Setup", desc: "Configured Google Profile to secure local presence and visibility." },
+      { title: "Meta Business Configuration", desc: "Integrated Facebook assets, Pixel tracking, and advertising readiness." },
+      { title: "Performance Optimisation", desc: "Maximized load speeds, UI responsiveness, and overall search performance." }
+    ],
+    tools: [
+      "WordPress",
+      "Google Business Profile",
+      "Meta Business Suite",
+      "Meta Pixel",
+      "Google Analytics",
+      "Google Search Console",
+      "Adobe"
+    ],
+    testimonial: {
+      quote: "My website is exactly what I envisioned — clean, professional, and easy to navigate. I've already received multiple client enquiries through it.",
+      author: "S A Patel",
+      role: "Professional"
+    },
+    links: {
+      website: "https://www.sujalapatel.com",
+      instagram: "",
+      facebook: ""
+    }
+  },
+  {
+    id: "dr-dhruva",
+    img: dapatel,
+    title: "Dr. Dhruva Patel",
+    category: "Website Development & Digital Marketing",
+    cat: "Healthcare & Medical · India",
+    location: "India",
+    industry: "Healthcare & Medical",
+    duration: "18 Days Project",
+    description: "A modern healthcare website designed to strengthen professional credibility, educate patients about available treatments, and simplify appointment bookings through a fast, responsive, and patient-focused digital experience.",
+    services: [
+      "Website Design",
+      "Website Development",
+      "UI/UX Design"
+    ],
+    challenge: "Dr. Dhruva Patel required a professional website that accurately reflected his medical expertise while making it easier for patients to learn about treatments, access important healthcare information, and schedule consultations. The objective was to build a trustworthy digital presence that enhances patient confidence and improves accessibility. Modern medical websites also benefit from clear navigation, mobile responsiveness, and patient-friendly content that supports engagement.",
+    whatWeDid: "KDN Creative Solutions designed and developed a modern healthcare website with a clean user interface, responsive layouts, treatment pages, appointment enquiry forms, doctor profile, patient-focused content, and an intuitive navigation structure. The website was optimised for performance, accessibility, and mobile devices to ensure an excellent experience for every visitor.",
+    resultsText: "The completed website provides a professional digital presence that builds trust with patients and showcases Dr. Dhruva Patel's expertise. Visitors can easily explore treatments, learn about the doctor, and submit consultation enquiries through a streamlined appointment process, creating a strong foundation for future digital growth.",
+    metrics: [
+      { val: "10+", label: "Custom Website Sections", icon: FileText },
+      { val: "18 Days", label: "Design to Launch", icon: Timer },
+      { val: "95+", label: "Mobile Performance Score", icon: TrendingUp },
+      { val: "1", label: "Appointment Booking System", icon: Target }
+    ],
+    samples: [
+      { type: "Homepage", title: "Designed a welcoming homepage highlighting the doctor's expertise, treatment philosophy, patient care, and consultation call-to-action." },
+      { type: "Treatments & Services", title: "Developed dedicated pages showcasing available treatments, procedures, and patient information in a clear and organised format." },
+      { type: "Appointment & Contact", title: "Integrated consultation enquiry forms, contact information, and appointment booking features to simplify patient communication." }
+    ],
+    strategySteps: [
+      { title: "Healthcare Website Planning", desc: "Created a structured website focused on patient trust, accessibility, and professional branding." },
+      { title: "User Experience Design", desc: "Designed a clean and intuitive interface allowing patients to quickly find treatments, doctor information, and contact details." },
+      { title: "Responsive Development", desc: "Built a fully responsive website delivering a seamless experience across desktops, tablets, and smartphones." },
+      { title: "SEO-Friendly Structure", desc: "Developed an organised page hierarchy and search engine-friendly architecture to support future online visibility." },
+      { title: "Performance Optimisation", desc: "Optimised loading speed, mobile performance, accessibility, and overall browsing experience." }
+    ],
+    tools: [
+      "React.js",
+      "Figma",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Google Analytics",
+      "Google Search Console",
+      "Cloudflare"
+    ],
+    testimonial: {
+      quote: "KDN delivered a clean, professional website that perfectly represents my practice. Patients regularly mention finding me online.",
+      author: "Dr. Dhruva Patel",
+      role: "Medical Practitioner"
+    },
+    links: {
+      website: "https://drdhruva.kdncreativesolutions.com/",
+      instagram: "",
+      facebook: ""
+    }
+  },
+  {
+    id: "fitknee",
+    img: fitbee,
+    title: "Fit Knee",
+    category: "Website Development & Digital Marketing",
+    cat: "Fitness / Healthcare · India",
+    location: "India",
+    industry: "Fitness / Healthcare",
+    duration: "30 Days Project",
+    description: "Modern fitness and knee rehabilitation website focused on client conversion and trust-building.",
+    services: ["Website Design", "Website Development", "Content Strategy"],
+    challenge: "Fit Knee needed a professional website to attract clients seeking knee rehabilitation programs and build authority in a competitive wellness space.",
+    whatWeDid: "Designed and developed a conversion-focused website featuring program listings, success stories, and clear booking pathways.",
+    resultsText: "A high-performing fitness website that clearly communicates the program benefits and drives client enquiries.",
+    metrics: [
+      { val: "5 Pages", label: "Custom Layouts", icon: FileText },
+      { val: "30 Days", label: "Design to Launch", icon: Timer },
+      { val: "+85%", label: "Mobile Performance", icon: TrendingUp },
+      { val: "1", label: "Lead Capture Form", icon: Target }
+    ],
+    samples: [
+      { type: "Website", title: "Homepage with Program Overview" },
+      { type: "Website", title: "Rehabilitation Program Listing Page" },
+      { type: "Website", title: "Contact & Booking Page" }
+    ],
+    strategySteps: [
+      { title: "Audience Research", desc: "Identified target users — people with knee pain seeking structured rehab." },
+      { title: "Content Framework", desc: "Structured page content around trust, results, and clear calls to action." },
+      { title: "UI Design", desc: "Created an energetic, health-focused visual identity." },
+      { title: "Development", desc: "Built a fast, fully responsive website." },
+      { title: "Launch", desc: "Tested and deployed with on-page SEO ready." }
+    ],
+    tools: ["Figma", "React", "Tailwind CSS", "Vite"],
+    testimonial: {
+      quote: "Our website looks incredible and has helped us get new clients consistently. KDN understood exactly what we needed.",
+      author: "Fit Knee Team",
+      role: "Founder"
+    },
+    links: {
+      website: "https://fitknee.kdncreativesolutions.com/",
+      instagram: "",
+      facebook: ""
+    }
+  },
+  {
+    id: "school-kdncreative",
+    img: school,
+    title: "School Website",
+    category: "Website Development & Digital Marketing",
+    cat: "Education · India",
+    location: "India",
+    industry: "Education",
+    duration: "45 Days Project",
+    description: "A modern, fully responsive school website designed to streamline admissions, showcase academic excellence, and provide parents and students with an engaging digital experience through dynamic content and intuitive navigation.",
+    services: [
+      "Website Design",
+      "React Website Development",
+      "CMS Setup"
+    ],
+    challenge: "The school required a modern digital platform capable of effectively communicating its academic programs, admissions process, faculty, events, and achievements. The objective was to create a user-friendly website that builds trust with parents while simplifying access to essential information and enquiry processes.",
+    whatWeDid: "We designed and developed a modern React-based school website featuring dynamic content sections for admissions, academics, faculty profiles, events, announcements, galleries, and contact enquiries. The website was built with responsive layouts, fast loading performance, and a scalable architecture to support future growth.",
+    resultsText: "The completed platform provides a professional online presence that enhances the school's credibility and improves communication with prospective parents and students. The website offers a seamless browsing experience, streamlined admission enquiries, and a strong digital foundation for future expansion.",
+    metrics: [
+      { val: "8+", label: "Custom Website Pages", icon: FileText },
+      { val: "45 Days", label: "Design to Launch", icon: Timer },
+      { val: "95+", label: "Mobile Performance Score", icon: TrendingUp },
+      { val: "1", label: "Admission Enquiry System", icon: Target }
+    ],
+    samples: [
+      { type: "Homepage", title: "A visually engaging homepage introducing the school's vision, achievements, academic excellence, and admission call-to-action." },
+      { type: "Admissions Page", title: "A dedicated admissions section providing detailed information about eligibility, application procedures, and enquiry forms." },
+      { type: "Faculty & Gallery", title: "Dynamic pages showcasing faculty members, school facilities, events, student activities, and photo galleries." }
+    ],
+    strategySteps: [
+      { title: "Requirements Gathering", desc: "Worked closely with educational requirements to identify key pages, user journeys, and content structure." },
+      { title: "Information Architecture", desc: "Designed a logical navigation system allowing parents and students to easily access important information." },
+      { title: "Modern UI/UX Design", desc: "Created a clean, professional educational interface focused on trust, accessibility, and ease of use." },
+      { title: "React Development", desc: "Built a fast, scalable React application with reusable components and responsive layouts." },
+      { title: "Deployment & Optimisation", desc: "Optimised website speed, mobile responsiveness, SEO fundamentals, and overall user experience before deployment." }
+    ],
+    tools: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Figma"
+    ],
+    testimonial: {
+      quote: "This concept project demonstrates how a modern school website can improve communication with parents, simplify admissions, and establish a strong digital presence for educational institutions.",
+      author: "KDN Creative Solutions Showcase",
+      role: "Testimonial (Demo Project)"
+    },
+    links: {
+      website: "https://school.kdncreativesolutions.com/",
+      instagram: "",
+      facebook: ""
+    }
+  },
+];
+
+const filterTags = [
+  "All",
+  "Website Development & Digital Marketing",
+  "Home Improvement & Flooring",
+  "Automotive & Local Services",
+  "Healthcare & Mental Wellness",
+  "Fashion & Retail",
+  "Wellness & Spiritual Services",
+  "Construction & Custom Home Building"
 ];
 
 function Portfolio() {
-  return (
-    <div>
-      <section className="mx-auto max-w-5xl px-6 py-24 sm:px-8 sm:py-32">
-        <span className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Portfolio
-        </span>
-        <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
-          Work we're <span className="text-gradient-brand">proud</span> of.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          A selection of recent launches across web design, brand identity,
-          e-commerce, and performance marketing.
-        </p>
-      </section>
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [selectedProject, setSelectedProject] = useState<typeof items[number] | null>(null);
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 sm:px-8">
-        <div className="grid gap-8">
-          {items.map((p, i) => (
-            <article
-              key={p.title}
-              className={`group grid items-center gap-8 rounded-[2rem] border bg-white p-4 shadow-soft transition-all hover:-translate-y-1 sm:p-6 lg:grid-cols-2 ${
-                i % 2 ? "lg:[direction:rtl]" : ""
-              }`}
-            >
-              <div className="overflow-hidden rounded-3xl [direction:ltr]">
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  loading="lazy"
-                  width={1200}
-                  height={900}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
-                />
+  // Sync state with hash on mount/hashchange
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith("#project-")) {
+        const id = hash.replace("#project-", "");
+        const found = items.find((p) => p.id === id);
+        if (found) {
+          setSelectedProject(found);
+          window.scrollTo(0, 0);
+        } else {
+          setSelectedProject(null);
+        }
+      } else {
+        setSelectedProject(null);
+      }
+    };
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  const openProject = (project: typeof items[number]) => {
+    window.location.hash = `project-${project.id}`;
+    setSelectedProject(project);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeProject = () => {
+    window.location.hash = "";
+    setSelectedProject(null);
+  };
+
+  const filteredItems = items.filter((item) => {
+    if (activeFilter === "All") return true;
+    return item.category === activeFilter;
+  });
+
+  // Take up to 5 related projects excluding the selected one
+  const relatedProjects = items
+    .filter((item) => item.id !== selectedProject?.id)
+    .slice(0, 5);
+
+  return (
+    <div className="overflow-x-hidden">
+      {selectedProject ? (
+        <div className="bg-surface-muted min-h-screen pb-16">
+          {/* Hero Details Section */}
+          <section className="mx-auto max-w-7xl px-6 pt-10 pb-12 sm:px-8">
+            {/* Back Button */}
+            <FadeIn>
+              <button
+                onClick={closeProject}
+                className="group inline-flex items-center gap-2 text-ink-soft hover:text-brand font-semibold text-sm transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+                Back to Portfolio
+              </button>
+            </FadeIn>
+
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-8 items-center mt-6">
+              {/* Left Details Info */}
+              <FadeIn className="lg:col-span-7 space-y-6" yOffset={30} duration={0.8}>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand">
+                    {selectedProject.category}
+                  </span>
+                  <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl text-ink">
+                    {selectedProject.title}
+                  </h1>
+                  <p className="mt-4 text-lg sm:text-xl text-ink-soft leading-relaxed">
+                    {selectedProject.description}
+                  </p>
+                </div>
+
+                {/* Metadata Line */}
+                <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-ink-soft border-y py-4 border-slate-200">
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-brand" />
+                    <span>{selectedProject.location}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Briefcase className="h-4 w-4 text-brand" />
+                    <span>{selectedProject.industry}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-brand" />
+                    <span>{selectedProject.duration}</span>
+                  </div>
+                </div>
+
+                {/* Services Provided */}
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft">SERVICES PROVIDED</h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {selectedProject.services.map((srv) => (
+                      <span key={srv} className="rounded-full bg-white border px-4 py-1.5 text-xs font-semibold text-ink shadow-sm">
+                        {srv}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Live Connections Buttons */}
+                <div className="flex flex-wrap gap-2.5 pt-2">
+                  {selectedProject.links.website && (
+                    <a
+                      href={selectedProject.links.website}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border bg-white px-5 py-2.5 text-xs font-bold text-ink shadow-sm hover:bg-slate-50 transition-colors"
+                    >
+                      <Globe className="h-3.5 w-3.5 text-ink-soft" />
+                      Website
+                      <ArrowUpRight className="h-3 w-3 text-ink-soft" />
+                    </a>
+                  )}
+                  {selectedProject.links.instagram && (
+                    <a
+                      href={selectedProject.links.instagram}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border bg-white px-5 py-2.5 text-xs font-bold text-ink shadow-sm hover:bg-slate-50 transition-colors"
+                    >
+                      <Instagram className="h-3.5 w-3.5 text-ink-soft" />
+                      Instagram
+                      <ArrowUpRight className="h-3 w-3 text-ink-soft" />
+                    </a>
+                  )}
+                  {selectedProject.links.facebook && (
+                    <a
+                      href={selectedProject.links.facebook}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border bg-white px-5 py-2.5 text-xs font-bold text-ink shadow-sm hover:bg-slate-50 transition-colors"
+                    >
+                      <Facebook className="h-3.5 w-3.5 text-ink-soft" />
+                      Facebook
+                      <ArrowUpRight className="h-3 w-3 text-ink-soft" />
+                    </a>
+                  )}
+                </div>
+              </FadeIn>
+
+              {/* Right Mockup Stack */}
+              <FadeIn className="lg:col-span-5 relative mt-8 lg:mt-0 flex justify-center" delay={0.2} duration={0.8} yOffset={40}>
+                <div className="relative h-[280px] sm:h-[360px] w-full max-w-[480px] flex items-center justify-center">
+                  <img src={selectedProject.img} alt={selectedProject.title} className="h-full w-full object-cover rounded-lg" />
+                </div>
+              </FadeIn>
+            </div>
+          </section>
+
+          {/* Purple Metrics Bar */}
+          <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8">
+            <FadeIn yOffset={30}>
+              <div className="rounded-[2rem] bg-gradient-brand p-8 text-white shadow-brand">
+                <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 items-center">
+                  {selectedProject.metrics.map((m, index) => {
+                    const Icon = m.icon;
+                    return (
+                      <div key={index} className="flex items-center gap-4">
+                        <div className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 text-white shrink-0">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <div className="font-display text-2xl font-bold sm:text-3xl tracking-tight text-white leading-none">
+                            {m.val}
+                          </div>
+                          <div className="mt-1 text-xxs font-bold uppercase tracking-wider text-white/70 leading-tight">
+                            {m.label}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="p-4 [direction:ltr] sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-widest text-brand">{p.cat}</p>
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                  {p.title}
-                </h2>
-                <p className="mt-4 text-ink-soft">
-                  Rebranded and rebuilt from the ground up — new positioning,
-                  new visual identity, new site, and a marketing engine tuned
-                  for pipeline.
-                </p>
-                <button className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-brand">
-                  View case study <ArrowUpRight className="h-4 w-4" />
+            </FadeIn>
+          </section>
+
+          {/* Challenge / Action / Results 3 Cards Grid */}
+          <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8">
+            <div className="grid gap-6 md:grid-cols-3">
+              {/* Challenge */}
+              <FadeIn>
+                <div className="rounded-3xl border border-red-100 bg-red-50/20 p-6 sm:p-8 h-full">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-100 text-red-700">
+                    <AlertCircle className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-ink">Challenge</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{selectedProject.challenge}</p>
+                </div>
+              </FadeIn>
+
+              {/* What We Did */}
+              <FadeIn delay={0.1}>
+                <div className="rounded-3xl border border-brand/20 bg-brand-soft/20 p-6 sm:p-8 h-full">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                    <CheckCircle className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-ink">What We Did</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{selectedProject.whatWeDid}</p>
+                </div>
+              </FadeIn>
+
+              {/* Results */}
+              <FadeIn delay={0.2}>
+                <div className="rounded-3xl border border-emerald-100 bg-emerald-50/20 p-6 sm:p-8 h-full">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                    <Lightbulb className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-ink">Results</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{selectedProject.resultsText}</p>
+                </div>
+              </FadeIn>
+            </div>
+          </section>
+
+          {/* Creative Deliverables / Samples */}
+          <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8">
+            <FadeIn>
+              <div className="rounded-3xl border bg-white p-6 sm:p-8 shadow-soft">
+                <h3 className="font-display text-xl font-bold text-ink flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-brand" /> Creative Deliverables / Samples
+                </h3>
+                <div className="grid gap-6 md:grid-cols-3 mt-6">
+                  {selectedProject.samples.map((sample, index) => (
+                    <div key={index} className="group">
+                      {/* Visual simulated mockup card */}
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border bg-slate-50 flex items-center justify-center p-4">
+                        {/* Brand-color base overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-tr from-brand-soft/40 to-white/20 -z-10" />
+                        <div className="absolute inset-0 bg-cover bg-center opacity-25 filter blur-xs -z-20" style={{ backgroundImage: `url(${selectedProject.img})` }} />
+
+                        {/* Styled details based on type */}
+                        {sample.type === "Reel" && (
+                          <div className="flex flex-col items-center justify-center space-y-2 text-center z-10">
+                            <div className="h-12 w-12 rounded-full bg-brand text-white flex items-center justify-center shadow-md transition-transform group-hover:scale-110 duration-300">
+                              <Play className="h-5 w-5 fill-current ml-0.5" />
+                            </div>
+                            <span className="rounded bg-black/60 px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">Video Reel</span>
+                          </div>
+                        )}
+                        {sample.type === "Carousel" && (
+                          <div className="flex flex-col items-center justify-center space-y-2 text-center z-10">
+                            <div className="flex gap-1">
+                              <div className="h-8 w-6 bg-white border rounded shadow-sm" />
+                              <div className="h-8 w-6 bg-white border rounded shadow-md [transform:rotate(5deg)] -ml-4" />
+                              <div className="h-8 w-6 bg-white border rounded shadow-lg [transform:rotate(10deg)] -ml-4" />
+                            </div>
+                            <span className="rounded bg-brand px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">Multi-Slide Carousel</span>
+                          </div>
+                        )}
+                        {sample.type !== "Reel" && sample.type !== "Carousel" && (
+                          <div className="flex flex-col items-center justify-center space-y-2 text-center z-10">
+                            <div className="h-10 w-10 rounded-xl bg-ink text-white flex items-center justify-center shadow-sm">
+                              <FileText className="h-5 w-5" />
+                            </div>
+                            <span className="rounded bg-ink/75 px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">{sample.type}</span>
+                          </div>
+                        )}
+                      </div>
+                      {/* Caption */}
+                      <div className="text-center text-xs font-bold mt-3 text-ink-soft leading-normal">
+                        {sample.type}: {sample.title}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </FadeIn>
+          </section>
+
+          {/* Strategy Highlights & Client Testimonials Column Block */}
+          <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-8">
+            <div className="grid gap-8 lg:grid-cols-12 items-start">
+              {/* Strategy Timeline */}
+              <FadeIn className="lg:col-span-7 rounded-3xl border bg-white p-6 sm:p-8 shadow-soft">
+                <h3 className="font-display text-xl font-bold text-ink">Strategy Highlights</h3>
+
+                <div className="mt-8 relative pl-6 border-l-2 border-slate-100 space-y-8">
+                  {selectedProject.strategySteps.map((step, index) => (
+                    <div key={index} className="relative">
+                      {/* Indicator dot */}
+                      <span className="absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand ring-4 ring-white shrink-0" />
+                      <div>
+                        <h4 className="font-display text-base font-bold text-ink">{step.title}</h4>
+                        <p className="mt-1 text-sm text-ink-soft leading-relaxed">{step.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </FadeIn>
+
+              {/* Tools & Testimonial */}
+              <div className="lg:col-span-5 space-y-6">
+                {/* Tools */}
+                <FadeIn>
+                  <div className="rounded-3xl border bg-white p-6 shadow-soft space-y-4">
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-ink-soft">Tools & Platforms</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.tools.map((t) => (
+                        <span key={t} className="rounded-full bg-slate-50 border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-ink">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </FadeIn>
+
+                {/* Testimonial */}
+                <FadeIn delay={0.15}>
+                  <div className="rounded-[2.2rem] border bg-gradient-to-b from-slate-50 to-slate-100/50 p-6 sm:p-8 shadow-soft flex flex-col justify-between">
+                    <div className="space-y-4">
+                      <span className="font-display text-7xl font-bold text-brand/10 leading-none select-none block -mt-4">“</span>
+                      <p className="text-sm font-semibold text-ink leading-relaxed -mt-6">
+                        {selectedProject.testimonial.quote}
+                      </p>
+                    </div>
+                    <div className="mt-6 flex items-center gap-3 pt-4 border-t border-slate-200">
+                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-brand font-display text-xs font-bold text-white shadow-sm">
+                        {selectedProject.testimonial.author.slice(0, 2).toUpperCase()}
+                      </div>
+                      <div>
+                        <p className="font-bold text-xs text-ink leading-tight">{selectedProject.testimonial.author}</p>
+                        <p className="text-[10px] text-ink-soft leading-none mt-1">{selectedProject.testimonial.role}</p>
+                      </div>
+                    </div>
+                  </div>
+                </FadeIn>
+              </div>
+            </div>
+          </section>
+
+          {/* More Projects Section */}
+          <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8 border-t pt-16">
+            <FadeIn>
+              <div className="flex items-center justify-between mb-8">
+                <h3 className="font-display text-2xl font-bold text-ink">More Projects You Might Like</h3>
+                <button
+                  onClick={closeProject}
+                  className="text-xs font-bold text-brand hover:text-brand-hover flex items-center gap-1 transition-colors"
+                >
+                  View all projects <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </article>
-          ))}
+            </FadeIn>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+              {relatedProjects.map((p, index) => (
+                <FadeIn key={p.id} delay={index * 0.05}>
+                  <button
+                    onClick={() => openProject(p)}
+                    className="group block text-left bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-soft transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer w-full"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
+                      <img
+                        src={p.img}
+                        alt={p.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4 space-y-1">
+                      <h4 className="font-display text-sm font-bold text-ink truncate group-hover:text-brand transition-colors">
+                        {p.title}
+                      </h4>
+                      <p className="text-[10px] font-semibold text-ink-soft truncate">
+                        {p.industry}
+                      </p>
+                    </div>
+                  </button>
+                </FadeIn>
+              ))}
+            </div>
+          </section>
+
+          {/* Banner Let's Talk CTA */}
+          <section className="mx-auto max-w-7xl px-6 pt-8 sm:px-8">
+            <FadeIn>
+              <div className="relative overflow-hidden rounded-[2.5rem] bg-ink p-10 text-white sm:p-14 shadow-brand">
+                <div aria-hidden className="absolute inset-0 opacity-40">
+                  <div className="absolute -left-20 -top-20 h-80 w-80 bg-gradient-brand blur-3xl" />
+                  <div className="absolute -right-24 -bottom-24 h-80 w-80 bg-gradient-brand blur-3xl" />
+                </div>
+                <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-brand">HAVE A SIMILAR PROJECT IN MIND?</p>
+                    <h2 className="mt-2 font-display text-3xl font-bold leading-tight sm:text-4xl text-white">
+                      Let's create something <span className="text-gradient-brand">amazing</span> together.
+                    </h2>
+                  </div>
+                  <a
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink shadow-sm hover:scale-[1.02] transition-transform shrink-0"
+                  >
+                    Start your project
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </FadeIn>
+          </section>
         </div>
-      </section>
+      ) : (
+        <>
+          {/* Hero Section */}
+          <section className="mx-auto max-w-7xl px-6 pt-20 pb-16 sm:px-8 sm:pt-10">
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
+              <FadeIn className="lg:col-span-7 space-y-6" yOffset={40} duration={0.8}>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand animate-ping" /> Portfolio
+                  </span>
+                  <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7.5xl text-ink">
+                    Work we're <span className="relative inline-block text-brand"> proud <span className="absolute left-0 bottom-2 h-2.5 w-full bg-brand/10 -z-10 rounded-full" />
+                    </span> of.
+                  </h1>
+                  <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
+                    A selection of recent launches across web design, brand identity,
+                    e-commerce, and performance marketing.
+                  </p>
+
+                  <div className="flex flex-wrap gap-4 pt-2">
+                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                        <Sparkles className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-ink">25+</div>
+                        <div className="text-xs text-ink-soft">Projects Delivered</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                        <Users className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-ink">20+</div>
+                        <div className="text-xs text-ink-soft">Happy Clients</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                        <Trophy className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-ink">8+</div>
+                        <div className="text-xs text-ink-soft">Industries Served</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+
+              <FadeIn className="lg:col-span-5 relative mt-8 lg:mt-0 flex justify-center" yOffset={40} delay={0.2} duration={0.8}>
+                <div className="relative w-full max-w-[700px] flex items-center justify-center">
+                  <img
+                    src={workHero}
+                    alt="KDN Portfolio Overview"
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+              </FadeIn>
+            </div>
+          </section>
+
+          {/* Filter Section */}
+          <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8">
+            <FadeIn>
+              <div className="flex flex-wrap gap-2.5 items-center justify-start border-b pb-8">
+                {filterTags.map((tag) => (
+                  <button
+                    key={tag}
+                    onClick={() => setActiveFilter(tag)}
+                    className={`rounded-full px-5 py-2.5 text-sm font-semibold tracking-tight transition-all duration-200 border cursor-pointer ${activeFilter === tag
+                      ? "bg-brand text-white border-brand shadow-md"
+                      : "bg-white text-ink border-slate-200 hover:border-brand/40 hover:bg-slate-50"
+                      }`}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            </FadeIn>
+          </section>
+
+          {/* Project Showcase Section */}
+          <section className="mx-auto max-w-7xl px-6 pb-24 sm:px-8">
+            <div className="grid gap-8">
+              {filteredItems.map((p, i) => (
+                <FadeIn key={p.title} xOffset={i % 2 === 0 ? -60 : 60} yOffset={0} duration={0.8} viewPortMargin="-80px">
+                  <article
+                    className={`group grid items-center gap-8 rounded-[2rem] border bg-white p-4 shadow-soft transition-all hover:-translate-y-1 sm:p-6 lg:grid-cols-2 ${i % 2 ? "lg:[direction:rtl]" : ""
+                      }`}
+                  >
+                    <div className="overflow-hidden rounded-3xl [direction:ltr]">
+                      <img
+                        src={p.img}
+                        alt={p.title}
+                        loading="lazy"
+                        width={1200}
+                        height={900}
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4 [direction:ltr] sm:p-8">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-brand">{p.cat}</p>
+                      <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl text-ink">
+                        {p.title}
+                      </h2>
+                      <p className="mt-4 text-ink-soft">
+                        {p.challenge}
+                      </p>
+                      <button
+                        onClick={() => openProject(p)}
+                        className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-brand cursor-pointer shadow-sm hover:shadow-md"
+                      >
+                        View case study <ArrowUpRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </article>
+                </FadeIn>
+              ))}
+              {filteredItems.length === 0 && (
+                <div className="text-center py-20">
+                  <p className="text-ink-soft text-lg">No projects match the selected category yet.</p>
+                </div>
+              )}
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

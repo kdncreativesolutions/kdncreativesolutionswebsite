@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { FadeIn, FadeInStagger } from "@/components/ui/fade-in";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -26,37 +27,42 @@ const posts = [
 
 function Blog() {
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <section className="mx-auto max-w-5xl px-6 py-24 sm:px-8 sm:py-32">
-        <span className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Journal
-        </span>
-        <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
-          Field notes on <span className="text-gradient-brand">design</span> & growth.
-        </h1>
+        <FadeIn yOffset={40} duration={0.8}>
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Journal
+            </span>
+            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
+              Field notes on <span className="text-gradient-brand">design</span> & growth.
+            </h1>
+          </div>
+        </FadeIn>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24 sm:px-8">
-        <div className="grid gap-4">
+        <FadeInStagger className="grid gap-4" speed={0.1}>
           {posts.map((p) => (
-            <a
-              key={p.t}
-              href="#"
-              className="group grid grid-cols-[1fr_auto] items-center gap-6 rounded-3xl border bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-soft sm:p-8"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-3 text-xs text-ink-soft">
-                  <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-semibold uppercase tracking-widest text-brand">{p.c}</span>
-                  <span>{p.d}</span>
+            <FadeIn key={p.t}>
+              <a
+                href="#"
+                className="group grid grid-cols-[1fr_auto] items-center gap-6 rounded-3xl border bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-soft sm:p-8"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-3 text-xs text-ink-soft">
+                    <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-semibold uppercase tracking-widest text-brand">{p.c}</span>
+                    <span>{p.d}</span>
+                  </div>
+                  <h2 className="mt-3 font-display text-xl font-semibold sm:text-2xl text-ink">{p.t}</h2>
                 </div>
-                <h2 className="mt-3 font-display text-xl font-semibold sm:text-2xl">{p.t}</h2>
-              </div>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-all group-hover:bg-ink group-hover:text-white">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </a>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-all group-hover:bg-ink group-hover:text-white">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </a>
+            </FadeIn>
           ))}
-        </div>
+        </FadeInStagger>
       </section>
     </div>
   );

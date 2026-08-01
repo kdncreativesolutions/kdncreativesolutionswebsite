@@ -1,13 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import logoBlack from "../../assets/logo-black.png";
 
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/case-studies", label: "Case Studies" },
-  { to: "/pricing", label: "Pricing" },
+  { to: "/portfolio", label: "Our Work" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -24,23 +23,21 @@ export function Header() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-6 sm:pt-5">
-      <nav
-        className={`grid w-full max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
-          scrolled
-            ? "border-black/5 bg-white/80 shadow-soft backdrop-blur-xl"
-            : "border-transparent bg-white/60 backdrop-blur-md"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 w-full ${scrolled
+          ? "bg-white/85 border-b border-black/5 shadow-soft backdrop-blur-xl py-3.5"
+          : "bg-transparent py-5"
         }`}
-      >
-        <Link to="/" className="flex min-w-0 items-center gap-2">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-brand text-white shadow-brand">
-            <span className="font-display text-sm font-bold">K</span>
-          </span>
-          <span className="truncate font-display text-base font-bold tracking-tight">
-            KDN<span className="text-brand">.</span>
-          </span>
-        </Link>
+    >
+      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 sm:px-8 transition-all duration-300">
+        {/* Left Side: Logo */}
+        <div className="flex flex-1 justify-start">
+          <Link to="/" className="flex min-w-0 items-center">
+            <img src={logoBlack} alt="KDN Creative Solutions" className="h-10 w-auto max-w-[180px] object-contain" />
+          </Link>
+        </div>
 
+        {/* Middle: Navigation Links */}
         <ul className="hidden items-center justify-center gap-1 lg:flex">
           {NAV.map((item) => (
             <li key={item.to}>
@@ -55,7 +52,8 @@ export function Header() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        {/* Right Side: Action Button & Mobile Toggle */}
+        <div className="flex flex-1 justify-end items-center gap-2">
           <Link
             to="/contact"
             className="group hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-all hover:bg-brand sm:inline-flex"
@@ -66,7 +64,7 @@ export function Header() {
           <button
             type="button"
             aria-label="Toggle menu"
-            className="grid h-9 w-9 place-items-center rounded-full border bg-white lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full border bg-white lg:hidden cursor-pointer"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -75,7 +73,7 @@ export function Header() {
       </nav>
 
       {open && (
-        <div className="absolute inset-x-3 top-20 rounded-3xl border bg-white p-4 shadow-soft lg:hidden">
+        <div className="absolute inset-x-0 top-full border-b bg-white/95 backdrop-blur-xl p-6 shadow-soft lg:hidden">
           <ul className="grid gap-1">
             {NAV.map((item) => (
               <li key={item.to}>
