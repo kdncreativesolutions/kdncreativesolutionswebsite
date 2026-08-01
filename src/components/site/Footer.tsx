@@ -11,7 +11,7 @@ export function Footer() {
         style={{ background: "var(--gradient-brand)" }}
       />
       <div className="mx-auto max-w-7xl px-6 pb-10 pt-24 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-[1.5fr_0.8fr_1.4fr_1.3fr] lg:gap-12 items-start">
           <div>
             <div className="flex items-center">
               <img src={logoWhite} alt="KDN Creative Solutions" className="h-12 w-auto max-w-[200px] object-contain" />
@@ -62,7 +62,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:justify-self-end">
             <h4 className="text-xs font-semibold uppercase tracking-widest text-white/50">
               Contact
             </h4>
@@ -79,6 +79,7 @@ export function Footer() {
               <li className="pt-2 space-y-2">
                 <div className="flex items-center gap-2.5 mb-3">
                   <img src="https://flagcdn.com/w40/in.png" alt="India" className="h-4 w-6 object-cover rounded-[2px]" />
+                  {/* <span className="h-4 w-[1px] bg-white/20" /> */}
                   <a href="tel:+919427180139" className="font-semibold text-white hover:text-brand transition-colors">
                     +91 9427180139
                   </a>
@@ -98,6 +99,7 @@ export function Footer() {
               <li className="pt-2 space-y-2">
                 <div className="flex items-center gap-2.5 mb-3">
                   <img src="https://flagcdn.com/w40/au.png" alt="Australia" className="h-4 w-6 object-cover rounded-[2px]" />
+                  <span className="h-4 w-[1px] bg-white/20" />
                   <a
                     href="https://wa.me/61423180092"
                     target="_blank"
@@ -165,8 +167,8 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} KDN Creative Solutions. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            {/* <a href="#" className="hover:text-white">Privacy</a>
-            <a href="#" className="hover:text-white">Terms</a> */}
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link>
             <a href="#top" className="inline-flex items-center gap-1 hover:text-white">
               Back to top <ArrowUpRight className="h-3.5 w-3.5" />
             </a>

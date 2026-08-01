@@ -129,7 +129,7 @@ export function FloatingWhatsApp() {
 
   const handleStartConversation = () => {
     const phoneNumber = "61423180092";
-    const message = "Hello KDN Creative Solutions! 👋 I'm interested in your services. Please share more details.";
+    const message = "Hello KDN Creative Solutions! I'm interested in your services. Please share more details.";
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
