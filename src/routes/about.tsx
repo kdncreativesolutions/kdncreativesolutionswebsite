@@ -15,15 +15,26 @@ import {
   Award
 } from "lucide-react";
 import about from "@/assets/about.png";
+import neerImage from "@/assets/Neer.png";
+import krushilImage from "@/assets/Krushil.jpeg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About KDN Creative Solutions | Digital Marketing Agency" },
-      { name: "description", content: "KDN Creative Solutions is a boutique digital marketing agency serving Australia and India — combining web design, branding, SEO and paid ads under one roof." },
-      { name: "keywords", content: "about KDN Creative Solutions, digital marketing agency team, boutique creative agency Australia India" },
-      { property: "og:title", content: "About KDN Creative Solutions | Digital Marketing Agency" },
-      { property: "og:description", content: "KDN Creative Solutions is a boutique digital marketing agency serving Australia and India — combining web design, branding, SEO and paid ads under one roof." },
+      { title: "About KDN Creative Solutions | Digital Growth Agency" },
+      {
+        name: "description",
+        content: "KDN Creative Solutions is a full-service digital growth agency — websites, branding, SEO, and paid ads under one accountable team, built for ambitious businesses."
+      },
+      {
+        name: "keywords",
+        content: "about KDN Creative Solutions, digital marketing agency team, full-service digital growth agency"
+      },
+      { property: "og:title", content: "About KDN Creative Solutions | Digital Growth Agency" },
+      {
+        property: "og:description",
+        content: "KDN Creative Solutions is a full-service digital growth agency — websites, branding, SEO, and paid ads under one accountable team, built for ambitious businesses."
+      },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -32,10 +43,10 @@ export const Route = createFileRoute("/about")({
 });
 
 const features = [
-  { k: "One Team", v: "One team across strategy, design, development and paid media — no hand-offs between agencies." },
-  { k: "Client-Ready", v: "Client-ready deliverables — polished strategy documents, not rough notes." },
-  { k: "Budget-Realistic", v: "Budget-realistic campaigns — every account is checked for currency, locale, and spend fit for its actual market." },
-  { k: "Long-Term Partnership", v: "Long-term partnership — most clients stay on for ongoing optimisation, not a one-off launch." },
+  { k: "One Team", v: "One team across strategy, design, development, and paid media — no hand-offs between agencies, and no lost context between them." },
+  { k: "Client-Ready", v: "Client-ready deliverables — polished strategy documents built to be acted on, not rough notes left for someone else to interpret." },
+  { k: "Budget-Realistic", v: "Budget-realistic campaigns — every account is checked for currency, locale, and spend fit for its actual market before a dollar is spent." },
+  { k: "Long-Term Partnership", v: "Long-term partnership — most clients stay on for ongoing optimisation, because a launch is a starting line, not a finish line." },
 ];
 
 /* ---------- sections ---------- */
@@ -53,24 +64,27 @@ function About() {
   return (
     <div className="overflow-x-hidden">
       {/* Hero Section */}
-      <section className="mx-auto max-w-7xl px-6 pt-10 pb-20 sm:px-8 sm:pt-10">
+      <section className="mx-auto max-w-7xl px-6 pt-10 pb-16 sm:px-8 sm:pt-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
           {/* Left Column: Text & Hero Features */}
           <FadeIn className="lg:col-span-7 space-y-6" yOffset={40} duration={0.8}>
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand mb-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand animate-ping" /> About KDN
               </span>
               <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7.5xl text-ink">
-                A Boutique Studio, <br />
+                A Full-Stack Team, <br />
                 Built for <br />
                 <span className="relative inline-block text-brand">
-                  Ambitious Brands
+                  Ambitious Businesses
                   <span className="absolute left-0 bottom-2 h-2.5 w-full bg-brand/10 -z-10 rounded-full" />
                 </span>
               </h1>
-              <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
-                KDN Creative Solutions is a boutique digital marketing agency delivering end-to-end campaign management, strategy, and creative for clients across Australia — Melbourne, Canberra, and Sydney — and India.
+              <p className="max-w-xl text-lg leading-relaxed text-ink-soft mt-6">
+                KDN Creative Solutions exists for one reason: too many businesses are paying for marketing that was never built to compound. A website from one vendor, ads from another, content from a third - none of them talking to each other, none of them accountable for the number that actually matters. KDN was built to close that gap: one team across strategy, design, development, and performance marketing, moving from a single plan instead of three disconnected briefs.
+              </p>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft mb-6">
+                Delivering end-to-end campaign management, strategy, and creative for clients built across Melbourne, Canberra, and Sydney, and India — and structured to run projects for flooring showrooms, driving schools, restaurants, wellness platforms, and retail brands at the same time, without any of them losing the attention their business deserves.
               </p>
 
               {/* Micro Pillars */}
@@ -122,17 +136,14 @@ function About() {
       </section>
 
       {/* Story & What Sets Us Apart Section */}
-      <section className="bg-surface-muted py-24 border-t border-b border-slate-100">
+      <section className="bg-surface-muted py-16 border-t border-b border-slate-100">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 sm:px-8 lg:grid-cols-2 items-start">
           <FadeIn className="space-y-6">
             <div>
-              <h2 className="font-display text-4xl font-bold tracking-tight text-ink">Our approach.</h2>
+              <h2 className="font-display text-4xl font-bold tracking-tight text-ink">How KDN Works</h2>
               <div className="space-y-6 text-base leading-relaxed text-ink-soft mt-6">
                 <p>
-                  We work as a single team across web design and development, brand identity, SEO, Meta Ads, Google Ads, and social media — so strategy, design, and performance marketing are never disconnected from each other.
-                </p>
-                <p>
-                  We're small enough to care about every pixel and every campaign line item, and structured enough to run projects for flooring showrooms, driving schools, restaurants, wellness platforms, and retail brands at the same time, without losing the personal touch.
+                  Every engagement runs on the same seven-step system — Discover, Strategy, Design, Development, Marketing, Launch, Support — refined across 25+ launches. The system exists so nothing depends on memory, and every client gets the same rigor whether it's their first project or their fifth.
                 </p>
               </div>
             </div>
@@ -148,7 +159,7 @@ function About() {
                 <FadeIn key={f.k}>
                   <div className="rounded-3xl border border-slate-200/60 bg-white p-6 shadow-sm hover:shadow-md transition-shadow h-full">
                     <p className="font-display text-lg font-bold text-brand">{f.k}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-ink-soft">{f.v}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{f.v}</p>
                   </div>
                 </FadeIn>
               ))}
@@ -157,8 +168,69 @@ function About() {
         </div>
       </section>
 
+      {/* Team Section */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+          <FadeIn>
+            <div className="mx-auto max-w-2xl text-center">
+              <SectionLabel>Our Leadership</SectionLabel>
+              <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                Meet Our Leadership
+              </h2>
+              <p className="mt-4 text-ink-soft text-sm sm:text-base leading-relaxed">
+                The experts leading KDN's vision and helping your business grow.
+              </p>
+            </div>
+          </FadeIn>
+          
+          <FadeInStagger className="mt-14 grid gap-8 max-w-4xl mx-auto md:grid-cols-2">
+            {[
+              {
+                name: "Krushil Patel",
+                role: "Founder",
+                bio: "Krushil Patel is the Founder of KDN Creative Solutions. With a vision to empower businesses through innovation and creativity, he established the company to deliver high-quality digital solutions. His leadership is focused on building lasting client relationships, driving innovation, and helping businesses achieve sustainable growth in the digital landscape.",
+                image: krushilImage
+              },
+              {
+                name: "Neer Patel",
+                role: "Chief Executive Officer (CEO) & Marketing Expert",
+                bio: "Neer Patel is the Chief Executive Officer (CEO) of KDN Creative Solutions, leading the company's vision, innovation, and growth. With expertise in digital marketing, performance advertising, website development, SEO, and brand strategy, he helps businesses build a strong digital presence and achieve measurable results through data-driven solutions.",
+                image: neerImage
+              },
+            ].map((member) => (
+              <FadeIn key={member.name}>
+                <div className="group flex flex-col overflow-hidden rounded-[2rem] border bg-white shadow-soft transition-all duration-300 hover:shadow-lg hover:border-brand/20 h-full">
+                  <div className="relative aspect-[6/5] overflow-hidden bg-slate-50">
+                    <img 
+                      src={member.image} 
+                      alt={member.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-102"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/20 to-transparent" />
+                  </div>
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div>
+                      <h3 className="font-display text-2xl font-bold text-ink leading-tight">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1.5 text-sm font-semibold text-brand">
+                        {member.role}
+                      </p>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-ink-soft flex-1">
+                      {member.bio}
+                    </p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </FadeInStagger>
+        </div>
+      </section>
+
       {/* Let's Talk CTA Section */}
-      <section className="px-6 pb-24 sm:px-8 pt-12">
+      <section className="px-6 pb-16 sm:px-8 pt-12">
         <div className="mx-auto max-w-7xl">
           <FadeIn>
             <div className="relative overflow-hidden rounded-[2.5rem] bg-ink p-10 text-white sm:p-16">
@@ -182,7 +254,7 @@ function About() {
                     to="/contact"
                     className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
                   >
-                    Book Free Consultation
+                    Book a Free Consultation
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 </div>

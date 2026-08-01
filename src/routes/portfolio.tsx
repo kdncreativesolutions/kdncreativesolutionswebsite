@@ -21,7 +21,12 @@ import {
   FileText,
   Lightbulb,
   Users,
-  Trophy
+  Trophy,
+  Code2,
+  Palette,
+  Search,
+  Building2,
+  LineChart
 } from "lucide-react";
 import workHero from "@/assets/work-hero.png";
 import samvadcare from "@/assets/samvadd-care.jpeg";
@@ -36,7 +41,107 @@ import fitbee from "@/assets/fitbee.jpeg";
 import kiddos from "@/assets/kiddos.jpeg";
 import jims from "@/assets/jims.png";
 import aht from "@/assets/aht.png";
-import { FadeIn } from "@/components/ui/fade-in";
+import { FadeIn, FadeInStagger } from "@/components/ui/fade-in";
+
+const getSampleConfig = (type: string, title: string) => {
+  const t = type.toLowerCase();
+
+  if (t.includes("website") || t.includes("web") || t.includes("development")) {
+    return {
+      title: "Website Development",
+      icon: Code2,
+      features: ["Responsive Design", "Fast Loading", "SEO Optimized", "Contact Integration"],
+      tag: "Web Development",
+      tagIcon: Globe,
+      color: "purple",
+      iconBg: "bg-purple-100 text-purple-700",
+      tagBg: "bg-purple-50 text-purple-700 border-purple-100",
+      cardBorder: "border-purple-100 hover:border-purple-200"
+    };
+  }
+
+  if (t.includes("meta") || t.includes("facebook") || t.includes("instagram") || t.includes("ad") || t.includes("marketing")) {
+    return {
+      title: "Meta Ads Campaign",
+      icon: Target,
+      features: ["Audience Targeting", "Lead Generation", "Creative Ad Design", "Performance Tracking"],
+      tag: "Digital Marketing",
+      tagIcon: TrendingUp,
+      color: "orange",
+      iconBg: "bg-orange-100 text-orange-700",
+      tagBg: "bg-orange-50 text-orange-700 border-orange-100",
+      cardBorder: "border-orange-100 hover:border-orange-200"
+    };
+  }
+
+  if (t.includes("google business") || t.includes("gbp") || t.includes("profile") || t.includes("local")) {
+    return {
+      title: "Google Business Profile",
+      icon: Building2,
+      features: ["Profile Optimization", "Review Strategy", "Local SEO Setup", "Business Visibility"],
+      tag: "Local SEO",
+      tagIcon: MapPin,
+      color: "emerald",
+      iconBg: "bg-emerald-100 text-emerald-700",
+      tagBg: "bg-emerald-50 text-emerald-700 border-emerald-100",
+      cardBorder: "border-emerald-100 hover:border-emerald-200"
+    };
+  }
+
+  if (t.includes("branding") || t.includes("identity") || t.includes("logo")) {
+    return {
+      title: "Branding & Identity",
+      icon: Palette,
+      features: ["Brand Strategy", "Color Palette", "Logo Design", "Visual Consistency"],
+      tag: "Branding",
+      tagIcon: Sparkles,
+      color: "blue",
+      iconBg: "bg-blue-100 text-blue-700",
+      tagBg: "bg-blue-50 text-blue-700 border-blue-100",
+      cardBorder: "border-blue-100 hover:border-blue-200"
+    };
+  }
+
+  if (t.includes("analytics") || t.includes("tracking") || t.includes("report")) {
+    return {
+      title: "Analytics & Tracking",
+      icon: LineChart,
+      features: ["Google Analytics", "Conversion Tracking", "Event Tracking", "Performance Reports"],
+      tag: "Analytics",
+      tagIcon: TrendingUp,
+      color: "indigo",
+      iconBg: "bg-indigo-100 text-indigo-700",
+      tagBg: "bg-indigo-50 text-indigo-700 border-indigo-100",
+      cardBorder: "border-indigo-100 hover:border-indigo-200"
+    };
+  }
+
+  if (t.includes("seo") || t.includes("search")) {
+    return {
+      title: "SEO Optimization",
+      icon: Search,
+      features: ["On-page SEO", "Keyword Optimization", "Technical SEO", "Content Optimization"],
+      tag: "SEO Services",
+      tagIcon: Search,
+      color: "cyan",
+      iconBg: "bg-cyan-100 text-cyan-700",
+      tagBg: "bg-cyan-50 text-cyan-700 border-cyan-100",
+      cardBorder: "border-cyan-100 hover:border-cyan-200"
+    };
+  }
+
+  return {
+    title: type,
+    icon: Sparkles,
+    features: ["Tailored Strategy", "Quality Execution", "Result-Oriented", "Ongoing Support"],
+    tag: type,
+    tagIcon: CheckCircle,
+    color: "purple",
+    iconBg: "bg-purple-100 text-purple-700",
+    tagBg: "bg-purple-50 text-purple-700 border-purple-100",
+    cardBorder: "border-purple-100 hover:border-purple-200"
+  };
+};
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -841,9 +946,9 @@ function Portfolio() {
       {selectedProject ? (
         <div className="bg-surface-muted min-h-screen pb-16">
           {/* Hero Details Section */}
-          <section className="mx-auto max-w-7xl px-6 pt-10 pb-12 sm:px-8">
+          <section className="mx-auto max-w-7xl px-6 pt-10 sm:pt-16 pb-8 sm:px-8">
             {/* Back Button */}
-            <FadeIn>
+            <div>
               <button
                 onClick={closeProject}
                 className="group inline-flex items-center gap-2 text-ink-soft hover:text-brand font-semibold text-sm transition-colors cursor-pointer"
@@ -851,7 +956,7 @@ function Portfolio() {
                 <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
                 Back to Portfolio
               </button>
-            </FadeIn>
+            </div>
 
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-8 items-center mt-6">
               {/* Left Details Info */}
@@ -897,17 +1002,17 @@ function Portfolio() {
                 </div>
 
                 {/* Live Connections Buttons */}
-                <div className="flex flex-wrap gap-2.5 pt-2">
+                <div className="flex flex-wrap gap-3 pt-2">
                   {selectedProject.links.website && (
                     <a
                       href={selectedProject.links.website}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border bg-white px-5 py-2.5 text-xs font-bold text-ink shadow-sm hover:bg-slate-50 transition-colors"
+                      className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand cursor-pointer shadow-sm hover:shadow-md transition-colors"
                     >
-                      <Globe className="h-3.5 w-3.5 text-ink-soft" />
+                      <Globe className="h-4 w-4" />
                       Website
-                      <ArrowUpRight className="h-3 w-3 text-ink-soft" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   )}
                   {selectedProject.links.instagram && (
@@ -915,11 +1020,11 @@ function Portfolio() {
                       href={selectedProject.links.instagram}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border bg-white px-5 py-2.5 text-xs font-bold text-ink shadow-sm hover:bg-slate-50 transition-colors"
+                      className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand cursor-pointer shadow-sm hover:shadow-md transition-colors"
                     >
-                      <Instagram className="h-3.5 w-3.5 text-ink-soft" />
+                      <Instagram className="h-4 w-4" />
                       Instagram
-                      <ArrowUpRight className="h-3 w-3 text-ink-soft" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   )}
                   {selectedProject.links.facebook && (
@@ -927,11 +1032,11 @@ function Portfolio() {
                       href={selectedProject.links.facebook}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border bg-white px-5 py-2.5 text-xs font-bold text-ink shadow-sm hover:bg-slate-50 transition-colors"
+                      className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand cursor-pointer shadow-sm hover:shadow-md transition-colors"
                     >
-                      <Facebook className="h-3.5 w-3.5 text-ink-soft" />
+                      <Facebook className="h-4 w-4" />
                       Facebook
-                      <ArrowUpRight className="h-3 w-3 text-ink-soft" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   )}
                 </div>
@@ -949,20 +1054,20 @@ function Portfolio() {
           {/* Purple Metrics Bar */}
           <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8">
             <FadeIn yOffset={30}>
-              <div className="rounded-[2rem] bg-gradient-brand p-8 text-white shadow-brand">
-                <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 items-center">
+              <div className="rounded-[2rem] bg-gradient-brand p-5 sm:p-8 text-white shadow-brand">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-center">
                   {selectedProject.metrics.map((m, index) => {
                     const Icon = m.icon;
                     return (
-                      <div key={index} className="flex items-center gap-4">
-                        <div className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 text-white shrink-0">
+                      <div key={index} className="flex items-center gap-3.5 sm:gap-4">
+                        <div className="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-xl bg-white/10 text-white shrink-0">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <div>
-                          <div className="font-display text-2xl font-bold sm:text-3xl tracking-tight text-white leading-none">
+                        <div className="min-w-0 flex-1">
+                          <div className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-none truncate">
                             {m.val}
                           </div>
-                          <div className="mt-1 text-xxs font-bold uppercase tracking-wider text-white/70 leading-tight">
+                          <div className="mt-1 text-[10px] sm:text-xxs font-bold uppercase tracking-wider text-white/70 leading-snug break-words">
                             {m.label}
                           </div>
                         </div>
@@ -1012,59 +1117,76 @@ function Portfolio() {
             </div>
           </section>
 
-          {/* Creative Deliverables / Samples */}
-          <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8">
+          {/* Project Deliverables / Samples */}
+          <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-8">
             <FadeIn>
-              <div className="rounded-3xl border bg-white p-6 sm:p-8 shadow-soft">
-                <h3 className="font-display text-xl font-bold text-ink flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-brand" /> Creative Deliverables / Samples
-                </h3>
-                <div className="grid gap-6 md:grid-cols-3 mt-6">
-                  {selectedProject.samples.map((sample, index) => (
-                    <div key={index} className="group">
-                      {/* Visual simulated mockup card */}
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border bg-slate-50 flex items-center justify-center p-4">
-                        {/* Brand-color base overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-tr from-brand-soft/40 to-white/20 -z-10" />
-                        <div className="absolute inset-0 bg-cover bg-center opacity-25 filter blur-xs -z-20" style={{ backgroundImage: `url(${selectedProject.img})` }} />
-
-                        {/* Styled details based on type */}
-                        {sample.type === "Reel" && (
-                          <div className="flex flex-col items-center justify-center space-y-2 text-center z-10">
-                            <div className="h-12 w-12 rounded-full bg-brand text-white flex items-center justify-center shadow-md transition-transform group-hover:scale-110 duration-300">
-                              <Play className="h-5 w-5 fill-current ml-0.5" />
-                            </div>
-                            <span className="rounded bg-black/60 px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">Video Reel</span>
-                          </div>
-                        )}
-                        {sample.type === "Carousel" && (
-                          <div className="flex flex-col items-center justify-center space-y-2 text-center z-10">
-                            <div className="flex gap-1">
-                              <div className="h-8 w-6 bg-white border rounded shadow-sm" />
-                              <div className="h-8 w-6 bg-white border rounded shadow-md [transform:rotate(5deg)] -ml-4" />
-                              <div className="h-8 w-6 bg-white border rounded shadow-lg [transform:rotate(10deg)] -ml-4" />
-                            </div>
-                            <span className="rounded bg-brand px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">Multi-Slide Carousel</span>
-                          </div>
-                        )}
-                        {sample.type !== "Reel" && sample.type !== "Carousel" && (
-                          <div className="flex flex-col items-center justify-center space-y-2 text-center z-10">
-                            <div className="h-10 w-10 rounded-xl bg-ink text-white flex items-center justify-center shadow-sm">
-                              <FileText className="h-5 w-5" />
-                            </div>
-                            <span className="rounded bg-ink/75 px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">{sample.type}</span>
-                          </div>
-                        )}
-                      </div>
-                      {/* Caption */}
-                      <div className="text-center text-xs font-bold mt-3 text-ink-soft leading-normal">
-                        {sample.type}: {sample.title}
-                      </div>
-                    </div>
-                  ))}
+              <div className="max-w-3xl">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand">
+                  <Sparkles className="h-4 w-4" /> Project Deliverables
                 </div>
+                <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                  Project Deliverables
+                </h2>
+                <p className="mt-4 text-ink-soft text-sm sm:text-base leading-relaxed">
+                  A comprehensive suite of digital solutions delivered to build {selectedProject.title}'s strong online presence and drive measurable results.
+                </p>
               </div>
             </FadeIn>
+
+            <FadeInStagger className="grid gap-6 md:grid-cols-3 mt-10">
+              {selectedProject.samples.map((sample, index) => {
+                const config = getSampleConfig(sample.type, sample.title);
+                const IconComponent = config.icon;
+                const TagIconComponent = config.tagIcon;
+
+                return (
+                  <FadeIn key={index}>
+                    <div className={`group flex flex-col justify-between rounded-[2rem] border bg-white p-6 sm:p-8 shadow-soft transition-all duration-300 hover:shadow-md ${config.cardBorder} h-full`}>
+                      <div>
+                        {/* Header Row: Icon & Title */}
+                        <div className="flex items-center gap-4">
+                          <div className={`grid h-12 w-12 place-items-center rounded-2xl ${config.iconBg}`}>
+                            <IconComponent className="h-5 w-5 stroke-[2]" />
+                          </div>
+                          <h4 className="font-display text-lg font-bold text-ink leading-tight">
+                            {sample.type}
+                          </h4>
+                        </div>
+
+                        {/* Description */}
+                        <p className="mt-4 text-sm leading-relaxed text-ink-soft min-h-[40px]">
+                          {sample.title}
+                        </p>
+
+                        {/* Checklist items */}
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-5 pt-5 border-t border-slate-100">
+                          {config.features.map((feat) => (
+                            <div key={feat} className="flex items-center gap-1.5 text-xs text-ink-soft">
+                              <CheckCircle className={`h-3.5 w-3.5 shrink-0 ${config.color === "purple" ? "text-purple-600" :
+                                  config.color === "orange" ? "text-orange-600" :
+                                    config.color === "emerald" ? "text-emerald-600" :
+                                      config.color === "blue" ? "text-blue-600" :
+                                        config.color === "indigo" ? "text-indigo-600" :
+                                          config.color === "cyan" ? "text-cyan-600" : "text-brand"
+                                }`} />
+                              <span className="truncate">{feat}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Tag Badge at bottom */}
+                      <div className="mt-6 flex">
+                        <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider ${config.tagBg}`}>
+                          <TagIconComponent className="h-3.5 w-3.5" />
+                          {config.tag}
+                        </span>
+                      </div>
+                    </div>
+                  </FadeIn>
+                );
+              })}
+            </FadeInStagger>
           </section>
 
           {/* Strategy Highlights & Client Testimonials Column Block */}
@@ -1200,24 +1322,24 @@ function Portfolio() {
       ) : (
         <>
           {/* Hero Section */}
-          <section className="mx-auto max-w-7xl px-6 pt-20 pb-16 sm:px-8 sm:pt-10">
+          <section className="mx-auto max-w-7xl px-6 pt-10 pb-16 sm:px-8 sm:pt-10">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
               <FadeIn className="lg:col-span-7 space-y-6" yOffset={40} duration={0.8}>
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand mb-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-brand animate-ping" /> Portfolio
                   </span>
                   <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7.5xl text-ink">
                     Work we're <span className="relative inline-block text-brand"> proud <span className="absolute left-0 bottom-2 h-2.5 w-full bg-brand/10 -z-10 rounded-full" />
                     </span> of.
                   </h1>
-                  <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
+                  <p className="my-3 max-w-xl text-lg leading-relaxed text-ink-soft">
                     A selection of recent launches across web design, brand identity,
                     e-commerce, and performance marketing.
                   </p>
 
-                  <div className="flex flex-wrap gap-4 pt-2">
-                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20">
+                  <div className="flex flex-col sm:flex-row gap-4 pt-2 w-full">
+                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20 w-full sm:w-auto">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
                         <Sparkles className="h-5 w-5" />
                       </div>
@@ -1227,7 +1349,7 @@ function Portfolio() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20">
+                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20 w-full sm:w-auto">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
                         <Users className="h-5 w-5" />
                       </div>
@@ -1237,7 +1359,7 @@ function Portfolio() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20">
+                    <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all hover:shadow-md hover:border-brand/20 w-full sm:w-auto">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
                         <Trophy className="h-5 w-5" />
                       </div>

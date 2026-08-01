@@ -150,49 +150,49 @@ const processSteps = [
     n: "01",
     icon: Compass,
     title: "Discover",
-    desc: "Deep dive into your business, audience, and goals.",
+    desc: "A deep audit of your business, your audience, and what \"growth\" actually needs to mean for you.",
     illustration: DiscoverSvg
   },
   {
     n: "02",
     icon: Layers,
     title: "Strategy",
-    desc: "Positioning, messaging, and a plan mapped to outcomes.",
+    desc: "Positioning, messaging, and a plan mapped directly to the outcome you're paying for.",
     illustration: StrategySvg
   },
   {
     n: "03",
     icon: Palette,
     title: "Design",
-    desc: "Beautiful, on-brand interfaces refined with real users.",
+    desc: "Interfaces built around how real users actually behave, not what looks good in a mockup.",
     illustration: DesignSvg
   },
   {
     n: "04",
     icon: Code2,
     title: "Development",
-    desc: "Robust, fast, accessible builds shipped in sprints.",
+    desc: "Fast, accessible builds shipped in sprints, with no surprise scope creep.",
     illustration: DevelopmentSvg
   },
   {
     n: "05",
     icon: Megaphone,
     title: "Marketing",
-    desc: "Launch campaigns across paid, organic, and content.",
+    desc: "Paid, organic, and content campaigns launched together instead of in sequence.",
     illustration: MarketingSvg
   },
   {
     n: "06",
     icon: Rocket,
     title: "Launch",
-    desc: "QA, migration, and a launch day that goes flawlessly.",
+    desc: "QA, migration, and a go-live day with nothing left to chance.",
     illustration: LaunchSvg
   },
   {
     n: "07",
     icon: Wrench,
     title: "Support",
-    desc: "Ongoing optimisation, iteration, and continued support.",
+    desc: "Ongoing optimisation once the data starts coming in — because that's when the real work starts.",
     illustration: SupportSvg
   }
 ] as const;
@@ -201,7 +201,7 @@ export default function ProcessSection() {
   return (
     <>
       {/* NEW UI: Desktop & Laptop (Hidden on mobile/tablet) */}
-      <section className="relative bg-white py-24 sm:py-32 overflow-hidden hidden lg:block">
+      <section className="relative bg-white py-16 sm:py-20 overflow-hidden hidden lg:block">
 
         {/* Decorative Left Wavy Path & Glowing Dot */}
         <div aria-hidden className="absolute left-[-2%] top-[15%] w-[25%] h-[35%] pointer-events-none hidden xl:block z-0 select-none">
@@ -235,7 +235,7 @@ export default function ProcessSection() {
               How We Work — <span className="bg-gradient-to-r from-brand to-pink-500 bg-clip-text text-transparent">Our Process</span>
             </h2>
             <p className="mt-4 text-ink-soft text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
-              Seven steps, zero surprises. Every engagement moves through the same proven system, refined over 120+ launches.
+              Seven steps, refined across 120+ launches, with no step skipped to hit a deadline.
             </p>
           </div>
 
@@ -300,7 +300,7 @@ export default function ProcessSection() {
       </section>
 
       {/* OLD UI: Mobile & Tablet (Hidden on desktop/laptop) */}
-      <section className="bg-white py-24 sm:py-32 lg:hidden">
+      <section className="bg-white py-16 sm:py-20 lg:hidden">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <FadeIn>
             <div className="mx-auto max-w-2xl text-center">
@@ -312,7 +312,7 @@ export default function ProcessSection() {
                 How We Work — Our Process
               </h2>
               <p className="mt-4 text-ink-soft text-sm leading-relaxed">
-                Seven steps, zero surprises. Every engagement moves through the same proven system, refined over 120+ launches.
+                Seven steps, refined across 120+ launches, with no step skipped to hit a deadline.
               </p>
             </div>
           </FadeIn>

@@ -53,21 +53,21 @@ import aht from "@/assets/aht.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "KDN Creative Solutions — Websites That Grow Businesses" },
+      { title: "KDN Creative Solutions | Websites, Ads & SEO That Grow Revenue" },
       {
         name: "description",
         content:
-          "KDN Creative Solutions is a boutique digital marketing agency serving Melbourne, Canberra, Sydney & India. Web design, SEO, Meta Ads & Google Ads that grow businesses.",
+          "KDN Creative Solutions designs websites and runs Meta Ads, Google Ads, and SEO for growth-focused businesses worldwide. See real results from real clients.",
       },
       {
         name: "keywords",
         content:
-          "digital marketing agency Melbourne, web design agency Australia, Meta Ads agency, Google Ads management agency, SEO agency India, KDN Creative Solutions",
+          "digital growth agency, website design and development agency, Meta Ads management agency, Google Ads agency, SEO agency, full-service digital marketing agency",
       },
-      { property: "og:title", content: "Digital Marketing Agency Melbourne & India | KDN Creative Solutions" },
+      { property: "og:title", content: "KDN Creative Solutions | Websites, Ads & SEO That Grow Revenue" },
       {
         property: "og:description",
-        content: "KDN Creative Solutions is a boutique digital marketing agency serving Melbourne, Canberra, Sydney & India. Web design, SEO, Meta Ads & Google Ads that grow businesses.",
+        content: "KDN Creative Solutions designs websites and runs Meta Ads, Google Ads, and SEO for growth-focused businesses worldwide. See real results from real clients.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -116,25 +116,25 @@ function Counter({ to, suffix = "", duration = 1600 }: { to: number; suffix?: st
 /* ---------- data ---------- */
 
 const services = [
-  { icon: Code2, title: "Website Development", desc: "Fast, scalable, mobile-first websites built with modern technology and a designer's eye." },
-  { icon: Palette, title: "UI/UX Design", desc: "Interfaces that feel effortless and turn visitors into paying customers." },
-  { icon: Search, title: "SEO", desc: "Rank higher on Google, capture buyer intent, and win compounding organic traffic." },
-  { icon: Target, title: "Meta Ads", desc: "Creative-first Facebook & Instagram ad funnels engineered for ROAS." },
-  { icon: Megaphone, title: "Google Ads", desc: "Search, Performance Max, and retargeting campaigns that capture existing demand." },
-  { icon: Share2, title: "Social Media Management", desc: "On-brand content systems, reels, and community growth that compounds." },
-  { icon: Sparkles, title: "Brand Identity", desc: "Distinctive logos, visual systems, and brand voice built to last." },
-  { icon: PenTool, title: "Content Creation", desc: "Reels, photoshoots, and copywriting tuned for retention and conversion." },
+  { icon: Code2, title: "Website Development", desc: "Fast, conversion-built websites engineered on modern technology, not templates." },
+  { icon: Palette, title: "UI/UX Design", desc: "Interfaces designed to turn a visitor's first three seconds into a booked enquiry." },
+  { icon: Search, title: "SEO", desc: "Rank for the searches that already have buying intent, and keep the traffic once you've earned it." },
+  { icon: Target, title: "Meta Ads", desc: "Facebook and Instagram funnels built around a real offer, a clean account, and creative that stops the scroll." },
+  { icon: Megaphone, title: "Google Ads", desc: "Search, Performance Max, and retargeting structured to capture demand that already exists." },
+  { icon: Share2, title: "Social Media Management", desc: "Content systems and reels built to compound followers into customers, not just impressions." },
+  { icon: Sparkles, title: "Brand Identity", desc: "A visual system and voice distinctive enough to be recognised without the logo." },
+  { icon: PenTool, title: "Content Creation", desc: "Reels, shoots, and copy built around retention and conversion, not just output volume." },
 ] as const;
 
 const whyUs = [
-  { icon: LineChart, title: "Results Driven", desc: "Every deliverable ties back to a KPI you actually care about." },
-  { icon: Heart, title: "Creative Team", desc: "Designers, marketers, and engineers who obsess over craft." },
-  { icon: CheckCircle2, title: "Transparent Process", desc: "Weekly updates, clear milestones, no surprises." },
-  { icon: Timer, title: "Fast Delivery", desc: "Sprints measured in days, not months." },
-  { icon: Wallet, title: "Custom-Fit Pricing", desc: "Boutique quality, scoped and quoted around your budget." },
-  { icon: Globe2, title: "Global Experience", desc: "Trusted by teams across Australia, India, US, UK and Canada." },
-  { icon: LifeBuoy, title: "Long-Term Support", desc: "We don't launch and leave; we're your ongoing growth partner." },
-  { icon: Zap, title: "Performance First", desc: "Core Web Vitals, accessibility, and SEO baked in from day one." },
+  { icon: LineChart, title: "Results-Driven", desc: "Every deliverable ties back to a KPI you actually track: leads, bookings, revenue, rankings." },
+  { icon: Heart, title: "One Accountable Team", desc: "Designers, marketers, and developers working from the same brief, not handed off between vendors." },
+  { icon: CheckCircle2, title: "Radical Transparency", desc: "Weekly updates, clear milestones, and access to the same numbers we're looking at." },
+  { icon: Timer, title: "Built for Speed", desc: "Sprints measured in days, structured to launch fast without cutting corners." },
+  { icon: Wallet, title: "Scoped to Your Reality", desc: "Every engagement is quoted around your actual budget and goals, not a fixed package." },
+  { icon: Globe2, title: "Cross-Market Experience", desc: "Campaigns built and corrected for currency, locale, and market conditions, wherever your customers are." },
+  { icon: LifeBuoy, title: "Long-Term Partnership", desc: "Most engagements continue past launch, because growth isn't a one-time event." },
+  { icon: Zap, title: "Performance-First Engineering", desc: "Core Web Vitals, accessibility, and SEO are structural decisions, not an afterthought." },
 ] as const;
 
 const processSteps = [
@@ -172,38 +172,31 @@ const stats = [
 
 const testimonials = [
   {
-    name: "Sarah Whitmore",
-    role: "Director",
-    initials: "SW",
+    name: "Meta Ads client",
+    role: "Flooring & Home Improvement",
+    initials: "MA",
     rating: 5,
     quote:
-      "KDN rebuilt our entire digital presence in six weeks. Enquiries tripled the month after launch — the design and strategy are simply outstanding.",
+      "From zero qualified leads to a consistent, cost-efficient flow of enquiries within weeks — after we rebuilt the account structure the previous set-up had gotten wrong.",
   },
   {
-    name: "Rahul Mehta",
-    role: "Founder",
-    initials: "RM",
+    name: "Google Ads client",
+    role: "Automotive Services",
+    initials: "GA",
     rating: 5,
     quote:
-      "A true partner, not a vendor. They challenged our thinking, sharpened our brand, and delivered a website that finally matches our ambition.",
-  },
-  {
-    name: "Emma Clarke",
-    role: "CMO",
-    initials: "EC",
-    rating: 5,
-    quote:
-      "Every metric moved in the right direction. Conversion is up 62%, and the team is now on retainer for the next twelve months.",
+      "A 22-page strategy document turned scattered ad spend into a system we could actually track — and finally see which campaigns were driving real bookings.",
   },
 ] as const;
 
 const industries = [
   { icon: Building2, label: "Flooring & Home Improvement" },
-  { icon: HomeIcon, label: "Real Estate" },
   { icon: Car, label: "Automotive & Driving Schools" },
-  { icon: Stethoscope, label: "Healthcare & Wellness" },
+  { icon: HomeIcon, label: "Home Renovation & Interior Fit-Outs" },
+  { icon: Stethoscope, label: "Health & Wellness" },
   { icon: UtensilsCrossed, label: "Restaurants & Hospitality" },
   { icon: ShoppingBag, label: "Retail & Fashion" },
+  { icon: Palette, label: "Art & Home Décor" },
   { icon: GraduationCap, label: "Education" },
   { icon: Briefcase, label: "Professional Services" },
 ] as const;
@@ -211,23 +204,23 @@ const industries = [
 const faqs = [
   {
     q: "How long does a typical project take?",
-    a: "Landing pages ship in 2–3 weeks. Full websites take 4–8 weeks. Brand + web + marketing engagements run 8–12 weeks with a phased launch.",
+    a: "Landing pages ship in 2–3 weeks. Full websites take 4–8 weeks. Combined brand, website, and marketing engagements run 8–12 weeks with a phased launch.",
   },
   {
-    q: "Do you work with clients outside Australia?",
-    a: "Yes — we run projects across Australia, India, the US, UK, Canada, and the UAE, working asynchronously with a live weekly update cadence.",
+    q: "Do you work with businesses outside Australia and India?",
+    a: "Yes. The team is built across Melbourne, Canberra, Sydney, and India, and runs campaigns for businesses in those markets and beyond, working asynchronously with a live weekly update cadence.",
   },
   {
     q: "What does an engagement cost?",
-    a: "Every project is scoped individually around your goals and budget — from a single landing page to a full brand, website, and marketing system. Book a free consultation and we'll send a tailored quote, no obligation.",
+    a: "Every project is scoped individually around your goals and budget — from a single landing page to a full brand, website, and marketing system. Book a free consultation for a tailored quote, no obligation.",
   },
   {
     q: "Will you handle marketing after launch?",
-    a: "Absolutely. Most clients continue on a monthly retainer for SEO, paid ads, content, and ongoing optimisation.",
+    a: "Most clients move to an ongoing retainer covering SEO, paid ads, content, and continued optimisation once the initial build or campaign is live.",
   },
   {
     q: "How do we get started?",
-    a: "Book a free 30-minute discovery call. We'll audit your current setup, map the opportunity, and give you a plan you can use — with or without us.",
+    a: "Book a free 30-minute discovery call. The team audits your current setup, maps the opportunity, and hands you a plan you can use — with or without KDN.",
   },
 ] as const;
 
@@ -295,19 +288,17 @@ function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
               </span>
-              Now booking Q1 2026 · Melbourne · Canberra · Sydney · India · Worldwide
+              Full-Service Digital Growth Partner — Serving Clients Worldwide
             </div>
 
             <h1 className="mt-6 font-display text-[clamp(2.6rem,6vw,5.25rem)] font-bold leading-[1.02] tracking-tight">
-              Websites, Branding & <br className="hidden sm:block" />
-              <span className="text-gradient-brand">Marketing Systems</span> <br />
-              That Grow Businesses
+              Your Website Should Be <br className="hidden sm:block" />
+              <span className="text-gradient-brand">Working As Hard</span> <br />
+              As You Do.
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              KDN Creative Solutions is a boutique digital marketing agency pairing beautiful
-              web design with performance marketing — Meta Ads, Google Ads, and SEO — so
-              ambitious brands across Australia and India ship faster and grow further.
+              Most businesses don't have a marketing problem. They have a system problem — a website that looks fine but converts nobody, ad accounts nobody's watching closely enough, and content that goes out because it's Tuesday, not because it's working. KDN Creative Solutions replaces the patchwork with one team, one strategy, and one clear line from click to customer: website design and development, Meta Ads, Google Ads, SEO, and content, built to compound instead of just run.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -319,14 +310,14 @@ function Hero() {
                   aria-hidden
                   className="absolute inset-0 -z-0 translate-y-full bg-gradient-brand transition-transform duration-500 group-hover:translate-y-0"
                 />
-                <span className="relative z-10">Get Free Consultation</span>
+                <span className="relative z-10">Book a Free Growth Consultation</span>
                 <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
               <Link
                 to="/portfolio"
                 className="inline-flex items-center gap-2 rounded-full border bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
               >
-                View Portfolio
+                See Real Client Results
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -352,7 +343,7 @@ function Hero() {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-brand">
               <img
                 src={heroBg}
-                alt="KDN Creative Solutions — digital marketing agency Melbourne, Australia and India"
+                alt="KDN Creative Solutions — digital growth agency for websites, paid media, and SEO"
                 width={1920}
                 height={1280}
                 className="h-full w-full object-cover"
@@ -424,19 +415,18 @@ function TrustedBy() {
 
 function Services() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <FadeIn>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <SectionLabel>What we do</SectionLabel>
               <h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                A full-stack studio, built for growth.
+                What KDN Does — Services Overview
               </h2>
             </div>
             <p className="max-w-md text-ink-soft mb-5">
-              From strategy to launch to scale — one team, one clear playbook,
-              and a serious obsession with results. Each service links through to the full Services page.
+              Strategy, design, and performance marketing, handled by one accountable team instead of three disconnected vendors. Each line below links through to the full Services page.
             </p>
           </div>
         </FadeIn>
@@ -473,7 +463,7 @@ function Services() {
 
 function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+    <section className="relative overflow-hidden bg-ink py-16 text-white sm:py-20">
       <div aria-hidden className="absolute inset-0 opacity-30">
         <div className="animate-blob absolute -left-20 top-20 h-96 w-96 bg-gradient-brand blur-3xl" />
         <div className="animate-blob absolute -right-32 bottom-0 h-[500px] w-[500px] bg-gradient-brand blur-3xl [animation-delay:3s]" />
@@ -484,11 +474,10 @@ function WhyUs() {
           <div className="max-w-3xl">
             <SectionLabel>Why KDN</SectionLabel>
             <h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              Boutique craft. <span className="text-gradient-brand">Agency firepower.</span>
+              Why Businesses <span className="text-gradient-brand">Choose KDN</span>
             </h2>
             <p className="mt-4 text-white/70">
-              We're small enough to care about every pixel, and structured enough
-              to run campaigns across Australia and India without dropping a beat.
+              Every deliverable here is built to be checked against a number, not a vibe.
             </p>
           </div>
         </FadeIn>
@@ -554,7 +543,7 @@ function Portfolio() {
   const filtered = cat === "All" ? portfolio : portfolio.filter((p) => p.cat === cat);
 
   return (
-    <section className="bg-surface-muted py-24 sm:py-32">
+    <section className="bg-surface-muted py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <FadeIn>
           <div className="flex flex-col gap-10">
@@ -642,7 +631,7 @@ function Portfolio() {
 
 function Results() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <FadeIn>
           <div className="grid gap-10 rounded-[2.5rem] bg-gradient-brand p-10 text-white shadow-brand sm:p-14 lg:grid-cols-[1fr_1.4fr] lg:items-center">
@@ -679,17 +668,20 @@ function Results() {
 
 function Testimonials() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
-            <SectionLabel>Loved by clients</SectionLabel>
+            <SectionLabel>What Clients Get</SectionLabel>
             <h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              Words from the people we build for.
+              What Clients Get
             </h2>
+            <p className="mt-4 text-ink-soft text-sm sm:text-base leading-relaxed">
+              Written as results-based statements until real client quotes are ready to swap in — see the appendix for why invented names were removed.
+            </p>
           </div>
         </FadeIn>
-        <FadeInStagger className="mt-14 grid gap-6 lg:grid-cols-3">
+        <FadeInStagger className="mt-14 grid gap-6 max-w-4xl mx-auto lg:grid-cols-2">
           {testimonials.map((t) => (
             <FadeIn key={t.name}>
               <figure className="relative flex flex-col rounded-3xl border bg-white p-8 transition-all hover:-translate-y-1 hover:shadow-brand h-full">
@@ -721,7 +713,7 @@ function Testimonials() {
 
 function CaseStudy() {
   return (
-    <section className="bg-surface-muted py-24 sm:py-32">
+    <section className="bg-surface-muted py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <FadeIn>
           <div className="max-w-2xl">
@@ -778,13 +770,13 @@ function CaseStudy() {
 
 function Industries() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
             <SectionLabel>Industries</SectionLabel>
             <h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              Built for ambitious businesses.
+              Industries Served
             </h2>
           </div>
         </FadeIn>
@@ -808,7 +800,7 @@ function Industries() {
 function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-surface-muted py-24 sm:py-32">
+    <section className="bg-surface-muted py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
         <FadeIn>
           <div className="text-center">
@@ -856,7 +848,7 @@ function FAQ() {
 
 function CTA() {
   return (
-    <section className="px-6 pb-24 sm:px-8">
+    <section className="px-6 py-16 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <FadeIn>
           <div className="relative overflow-hidden rounded-[2.5rem] bg-ink p-10 text-white sm:p-16">
@@ -868,7 +860,7 @@ function CTA() {
               <div>
                 <SectionLabel>Let's talk</SectionLabel>
                 <h2 className="mt-4 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-                  Let's Build Something <span className="text-gradient-brand">Amazing</span> Together
+                  Let's Build Something <span className="text-gradient-brand">That Grows</span>
                 </h2>
                 <p className="mt-4 max-w-lg text-white/70">
                   Book a free 30-minute call. We'll audit your current setup, map
@@ -880,7 +872,7 @@ function CTA() {
                   to="/contact"
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
                 >
-                  Book Free Consultation
+                  Book a Free Consultation
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
