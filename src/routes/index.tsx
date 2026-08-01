@@ -846,7 +846,7 @@ function FAQ() {
   );
 }
 
-function CTA() {
+function CTA() { 
   return ( 
     <section className="px-6 py-16 sm:px-8">
       <div className="mx-auto max-w-7xl">
