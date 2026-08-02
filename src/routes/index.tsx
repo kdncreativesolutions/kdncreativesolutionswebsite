@@ -36,6 +36,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
+import heroSectionImg from "@/assets/Herosection.png";
 import hero from "@assets/hero.png";
 import samvadcare from "@/assets/samvadd-care.jpeg";
 import act from "@/assets/act.png";
@@ -338,34 +339,34 @@ function Hero() {
         </FadeIn>
 
         {/* right visual */}
-        <FadeIn yOffset={40} delay={0.2} duration={0.8} className="relative animate-float-vertical">
-          <div>
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-brand">
-              <img
-                src={heroBg}
-                alt="KDN Creative Solutions — digital growth agency for websites, paid media, and SEO"
-                width={1920}
-                height={1280}
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
-            </div>
-            <div className="glass absolute -left-6 top-10 flex items-center gap-3 rounded-2xl p-4 shadow-soft">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-brand text-white">
+        <FadeIn yOffset={40} delay={0.2} duration={0.8} className="relative w-full">
+          <div className="relative flex min-h-[420px] w-full items-center justify-center lg:min-h-[500px]">
+            {/* Main growth arrow background visual */}
+            <img
+              src={heroSectionImg}
+              alt="KDN Creative Solutions — digital growth upward arrow"
+              className="w-full max-w-none scale-110 object-contain drop-shadow-2xl sm:scale-125 lg:scale-140 lg:translate-x-6"
+            />
+
+            {/* Top float card - Average Organic Traffic Growth */}
+            <div className="glass absolute right-[1%] top-[19%] z-10 flex items-center gap-3 rounded-2xl p-3.5 shadow-soft animate-float-vertical [animation-delay:0.5s]">
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-brand text-white shadow-sm">
                 <LineChart className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs text-ink-soft">Average Organic Traffic Growth</p>
-                <p className="font-display font-bold">+248%</p>
+                <p className="font-display text-base font-bold text-ink">+248%</p>
               </div>
             </div>
-            <div className="glass absolute -bottom-6 right-2 flex items-center gap-3 rounded-2xl p-4 shadow-soft">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-ink text-white">
+
+            {/* Bottom float card - Client rating */}
+            <div className="glass absolute bottom-[12%] left-[12%] z-10 flex items-center gap-3 rounded-2xl p-3.5 shadow-soft animate-float-vertical [animation-delay:2s]">
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-ink text-white shadow-sm">
                 <Star className="h-5 w-5 fill-white" />
               </div>
               <div>
                 <p className="text-xs text-ink-soft">Client rating</p>
-                <p className="font-display font-bold">5.0 / 5.0</p>
+                <p className="font-display text-base font-bold text-ink">5.0 / 5.0</p>
               </div>
             </div>
           </div>
