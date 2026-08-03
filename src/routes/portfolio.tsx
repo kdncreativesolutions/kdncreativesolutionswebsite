@@ -159,194 +159,129 @@ export const Route = createFileRoute("/portfolio")({
 
 const items = [
   {
-    id: "aht-homes",
-    img: aht,
-    title: "AHT Homes",
-    category: "Construction & Custom Home Building",
-    cat: "Construction & Custom Home Building · Sydney, NSW, Australia",
-    location: "Sydney, NSW, Australia",
-    industry: "Custom Home Builder",
-    duration: "Social Media Marketing",
-    description: "Helping AHT Homes strengthen its digital presence through strategic social media marketing, premium content creation, and brand storytelling that builds trust with future homeowners across Australia.",
-    services: [
-      "Social Media Management",
-      "Content Strategy",
-      "Creative Post Design",
-      "Reels Strategy",
-      "Brand Identity",
-      "Meta Marketing Support",
-      "Community Growth",
-      "Performance Reporting"
-    ],
-    challenge: "AHT Homes delivers high-quality custom homes, renovations, and extensions, but their social media presence needed to better reflect the premium quality of their work. The objective was to establish a consistent visual identity, showcase completed projects, educate potential homeowners, and build trust through engaging content that resonates with families planning their dream homes.",
-    whatWeDid: "KDN Creative Solutions developed a tailored social media marketing strategy designed specifically for the residential construction industry. We created a premium visual identity, planned content around completed projects, custom home journeys, renovation transformations, construction insights, and client-focused storytelling. Every creative was designed to reinforce the AHT Homes brand while increasing engagement, improving brand recognition, and encouraging enquiry-driven interactions.",
-    resultsText: "Our strategy ensures every post communicates professionalism, craftsmanship, and the quality homeowners can expect from AHT Homes. Delivered 180+ creative assets and published 144+ reels over 12 months of social media management.",
-    metrics: [
-      { val: "180+", label: "Creative Assets Delivered", icon: FileText },
-      { val: "144+", label: "Reels Published", icon: Play },
-      { val: "12 Months", label: "Social Media Management", icon: Timer },
-      { val: "100%", label: "Brand Consistency", icon: Target }
-    ],
-    samples: [
-      { type: "Premium Social Media Designs", title: "Designed visually appealing posts using modern layouts, premium typography, and high-quality imagery that reflects the excellence of AHT Homes." },
-      { type: "Reels Strategy", title: "Planned engaging short-form videos showcasing project progress, completed homes, behind-the-scenes construction, before-and-after transformations, and builder insights." },
-      { type: "Content Calendar", title: "Developed a structured monthly content plan balancing educational, promotional, inspirational, and trust-building content for consistent audience engagement." }
-    ],
-    strategySteps: [
-      { title: "Brand Positioning", desc: "Established a premium social media presence that communicates quality craftsmanship, transparency, and trust." },
-      { title: "Content Strategy", desc: "Created content pillars focused on custom home builds, renovations, extensions, progress, design tips, and stories." },
-      { title: "Creative Direction", desc: "Developed a consistent visual identity featuring elegant layouts, premium colour palettes, and branded templates." },
-      { title: "Audience Engagement", desc: "Planned content designed to encourage saves, shares, comments, and enquiries through educational posts." },
-      { title: "Lead Generation Support", desc: "Created conversion-focused creatives with strong calls-to-action encouraging consultations and project quotes." },
-      { title: "Performance Optimisation", desc: "Implemented a structured schedule and ongoing performance reviews to refine strategy based on behavior." }
-    ],
-    tools: [
-      "Meta Business Suite",
-      "Instagram",
-      "Facebook",
-      "Canva Pro",
-      "Adobe Photoshop",
-      "Adobe Illustrator",
-      "Meta Ads Manager",
-      "Google Drive"
-    ],
-    testimonial: {
-      quote: "KDN Creative Solutions has elevated our social media presence with professional creatives, strategic content planning, and a consistent brand identity that truly reflects the quality of our homes.",
-      author: "AHT Homes Team",
-      role: "Client"
-    },
-    links: {
-      website: "https://ahthomes.com.au",
-      instagram: "https://instagram.com/ahthomes",
-      facebook: "https://facebook.com/ahthomes"
-    }
-  },
-  {
-    id: "patel-traders",
-    img: pateltraders,
-    title: "Patel Traders",
-    category: "Website Development & Digital Marketing",
-    cat: "Educational Supplies & Trading · Gujarat, India",
-    location: "Gujarat, India",
-    industry: "Educational Supplies & Trading",
-    duration: "Website Completed in 20 Days · Ongoing Digital Marketing",
-    description: "A complete digital transformation for Patel Traders, combining a modern business website with strategic digital marketing to increase online visibility, showcase educational products, and generate quality business enquiries from schools, colleges, and institutions.",
-    services: [
-      "Website Design",
-      "Website Development",
-      "UI/UX Design",
-      "Product Catalogue Development",
-      "Meta Ads Management",
-      "Social Media Management",
-      "Creative Design",
-      "Content Marketing",
-      "Lead Generation",
-      "Performance Marketing",
-      "Brand Strategy"
-    ],
-    challenge: "Patel Traders needed more than just a website. The company required a professional digital presence capable of showcasing hundreds of educational products while also attracting schools, colleges, coaching institutes, and educational organisations through strategic online marketing. The objective was to build brand credibility, improve visibility, and generate consistent business enquiries.",
-    whatWeDid: "KDN Creative Solutions designed and developed a modern business website featuring organised product categories, responsive layouts, enquiry forms, and an intuitive user experience. Alongside the website launch, we implemented an ongoing digital marketing strategy that includes Meta advertising, social media management, creative content, and performance marketing to increase brand awareness and generate qualified leads.",
-    resultsText: "The website has provided Patel Traders with a strong professional online presence, making it easier for customers to browse products and submit enquiries. Through continuous digital marketing efforts, the brand has increased its online visibility, strengthened customer engagement, and established a scalable foundation for long-term business growth.",
-    metrics: [
-      { val: "500+", label: "Educational Supplies Products", icon: FileText },
-      { val: "20 Days", label: "Website Design to Launch", icon: Timer },
-      { val: "Ongoing", label: "Digital Marketing Campaigns", icon: Users },
-      { val: "95+", label: "Website Performance Score", icon: TrendingUp }
-    ],
-    samples: [
-      { type: "Business Website", title: "Designed and developed a responsive website showcasing educational supplies, laboratory products, and institutional solutions." },
-      { type: "Product Catalogue", title: "Created structured product pages allowing customers to easily browse multiple categories and request quotations." },
-      { type: "Social Media Marketing", title: "Designed engaging creatives and managed social media campaigns to improve brand visibility and audience engagement." },
-      { type: "Meta Advertising", title: "Executed targeted advertising campaigns focused on increasing product awareness, generating enquiries, and reaching educational institutions." }
-    ],
-    strategySteps: [
-      { title: "Website Strategy", desc: "Built a professional business website focused on user experience, product presentation, and enquiry generation." },
-      { title: "Brand Positioning", desc: "Established a consistent digital identity across the website and social media platforms." },
-      { title: "Performance Marketing", desc: "Launched Meta Ads campaigns targeting schools, colleges, educational institutions, and wholesale buyers." },
-      { title: "Content Strategy", desc: "Created product-focused creatives and informative content to increase customer engagement and brand awareness." },
-      { title: "Continuous Optimisation", desc: "Regularly analyse campaign performance, optimise creatives, and improve website performance to maximise enquiry generation." }
-    ],
-    tools: [
-      "React.js",
-      "Vite",
-      "Tailwind CSS",
-      "Figma",
-      "Meta Business Suite",
-      "Meta Ads Manager",
-      "Canva",
-      "Google Analytics",
-      "Google Search Console"
-    ],
-    testimonial: {
-      quote: "KDN gave our business a proper online presence. Customers can now find us easily and contact us directly through the website.",
-      author: "Patel Traders Team",
-      role: "Managing Director"
-    },
-    links: {
-      website: "https://www.pateltradersguj.in",
-      instagram: "",
-      facebook: ""
-    }
-  },
-  {
-    id: "astrorudrax",
-    img: astrorudrax,
-    title: "Astrorudrax",
-    category: "Wellness & Spiritual Services",
-    cat: "Wellness & Spiritual Services · Australia",
-    location: "Australia",
-    industry: "Wellness & Spiritual Services",
+    id: "kaya-driving-school",
+    img: kaya,
+    title: "KAYA Driving School",
+    category: "Automotive & Local Services",
+    cat: "Driving School & Driver Education · Canberra, Australia",
+    location: "Canberra, Australia",
+    industry: "Driving School & Driver Education",
     duration: "Website Completed in 10 Days · Digital Marketing: Ongoing",
-    description: "From launching a brand-new website to creating a complete digital marketing ecosystem, we helped Astrorudrax establish a professional online presence, attract qualified enquiries, and build long-term credibility through strategic branding, Meta Ads, Google Business Profile optimisation, and performance-driven marketing.",
+    description: "KAYA Driving School partnered with KDN Creative Solutions from the very beginning to build a strong digital foundation. We developed a premium website, established their online presence, optimised their Google Business Profile, and executed high-performing Google Ads and Meta Ads campaigns that helped the business achieve top Google Ads rankings and generate consistent student enquiries across Canberra.",
     services: [
       "Brand Strategy",
       "Website Design & Development",
+      "Google Ads Management",
       "Meta Ads Campaigns",
       "Google Business Profile Optimisation",
+      "Local SEO Strategy",
       "Digital Marketing Strategy",
-      "Content & Creative Direction",
-      "Social Media Setup",
-      "Lead Generation"
+      "Lead Generation",
+      "Social Media Setup"
     ],
-    challenge: "Astrorudrax was a newly established astrology brand with no digital presence. The business needed a professional identity, a conversion-focused website, and a marketing strategy capable of building trust while generating consistent enquiries in a competitive niche.",
-    whatWeDid: "We designed and developed a premium SEO-friendly website, built a professional brand identity and digital presence, optimised the Google Business Profile for local visibility, planned and executed high-performing Meta Ads campaigns, developed lead generation and conversion strategies, created content direction for social media growth, and implemented tracking and performance optimisation.",
-    resultsText: "Professional website launched successfully, increased online visibility across Google and Meta, generated consistent enquiries through paid advertising, and built strong brand credibility and customer trust.",
+    challenge: "KAYA Driving School was launching as a brand-new business in the competitive Canberra market. The objective was to build a trusted brand, establish a professional online presence, and generate consistent driving lesson bookings from day one.",
+    whatWeDid: "We designed and developed a premium, mobile-friendly website, created a professional brand identity and online presence, optimised the Google Business Profile for local visibility, launched high-converting Google Ads campaigns, managed Meta Ads to generate quality student enquiries, implemented Local SEO strategies, built a scalable lead generation system, and continuously monitored and optimised campaign performance.",
+    resultsText: "Achieved top Google Ads rankings for high-intent keywords, generated consistent, high-quality student enquiries, increased website traffic and booking conversions, and strengthened local visibility through Google Business Profile.",
     metrics: [
-      { val: "+110%", label: "Online Visibility", icon: TrendingUp },
-      { val: "300+", label: "Website Visitors", icon: Users },
-      { val: "60+", label: "Days Growth Campaign", icon: Timer },
-      { val: "300+", label: "Qualified Leads Generated", icon: Target }
+      { val: "#1", label: "Top Google Ads Position", icon: TrendingUp },
+      { val: "500+", label: "Qualified Student Leads", icon: Users },
+      { val: "40%+", label: "Increase in Enquiries", icon: Target },
+      { val: "Top", label: "Local Google Business Visibility", icon: Globe }
     ],
     samples: [
-      { type: "Premium Business Website", title: "A fast, responsive, SEO-optimised website designed to convert visitors into consultation enquiries." },
-      { type: "Meta Ads Campaigns", title: "Targeted campaigns focused on generating high-quality leads while maintaining efficient ad spend." },
-      { type: "Google Business Profile", title: "Optimised listing with accurate business information, service optimisation, and improved local search visibility." }
+      { type: "Premium Business Website", title: "Designed to build trust and convert visitors into lesson bookings." },
+      { type: "Google Ads Campaigns", title: "Optimised search campaigns delivering top ad placements and quality leads." },
+      { type: "Meta Ads Campaigns", title: "Facebook and Instagram campaigns focused on awareness and student enquiries." },
+      { type: "Google Business Profile", title: "Fully optimised profile to improve local search visibility and credibility." }
     ],
     strategySteps: [
-      { title: "Website Development", desc: "Designed and built a fast, responsive, SEO-optimized business website." },
-      { title: "Digital Marketing Strategy", desc: "Developed a comprehensive launch plan integrating social content and paid ads." },
-      { title: "Meta Advertising", desc: "Ran targeted campaigns designed to attract interest in spiritual readings." },
-      { title: "Google Business Optimisation", desc: "Corrected local profile keywords, listing photos, and patient reviews." },
-      { title: "Brand Positioning", desc: "Established a consistent trust-focused messaging across all profiles." }
+      { title: "Website Development", desc: "Designed and built a mobile-friendly premium site with conversion-focused booking CTAs." },
+      { title: "Google Ads Optimisation", desc: "Constructed search campaigns targeting high-intent local driving lesson queries." },
+      { title: "Meta Advertising", desc: "Developed targeted social campaigns on Facebook/Instagram to build local awareness." },
+      { title: "Google Business Profile Optimisation", desc: "Secured high local listings by updating details, categories, and reviews." },
+      { title: "Local SEO Strategy", desc: "Structured on-page keywords and listings metadata for top search ranking." },
+      { title: "Lead Generation System", desc: "Implemented contact pathways to nurture enquiries from first-click to booking." }
     ],
     tools: [
-      "Website Development",
+      "Google Ads",
       "Meta Ads Manager",
       "Google Business Profile",
       "Google Analytics",
+      "Google Search Console",
       "Adobe",
-      "Meta Business Suite",
-      "Google Search Console"
+      "Meta Business Suite"
     ],
     testimonial: {
-      quote: "KDN Creative Solutions gave us a content playbook that instantly changed how we get bookings. The script guidelines and DM funnel saved us hours of manual typing.",
-      author: "Astrorudrax Team",
-      role: "Founder & Lead Astrologer"
+      quote: "We were spending a lot of money on Google without knowing where it went. KDN cleaned up our account and got us a steady flow of local student bookings.",
+      author: "KAYA Driving School",
+      role: "Director"
     },
     links: {
-      website: "https://astrorudrax.com",
-      instagram: "https://instagram.com/astrorudrax",
-      facebook: "https://facebook.com/astrorudrax"
+      website: "https://kayadrivingschool.com.au",
+      instagram: "https://www.instagram.com/kayadrivingschool",
+      facebook: "https://www.facebook.com/share/1FAeyKviq2/"
+    }
+  },
+  {
+    id: "jims-flooring",
+    img: jims,
+    title: "Jim's Flooring",
+    category: "Home Improvement & Flooring",
+    cat: "Flooring & Home Improvement · Australia",
+    location: "Australia",
+    industry: "Flooring & Home Improvement",
+    duration: "Ongoing Digital Marketing Campaign",
+    description: "Helping an Australian flooring company generate more qualified enquiries through high-performing Meta Ads campaigns, audience targeting, and strategic digital marketing designed to increase brand awareness, customer enquiries, and business growth.",
+    services: [
+      "Meta Ads Management",
+      "Lead Generation Campaigns",
+      "Marketing Strategy",
+      "Audience Research & Targeting",
+      "Campaign Optimisation",
+      "Creative Strategy",
+      "Performance Tracking",
+      "Business Growth Consulting"
+    ],
+    challenge: "Jim's Flooring wanted to generate more qualified flooring enquiries while improving the performance of their online advertising. Their business needed a structured Meta Ads strategy capable of reaching homeowners actively looking for flooring solutions while maximising advertising return on investment and increasing overall brand visibility across Australia.",
+    whatWeDid: "KDN Creative Solutions developed a data-driven performance marketing strategy focused on lead generation and business growth. We researched the ideal customer audience, built high-converting Meta Ads campaigns, optimised creative assets, refined audience targeting, and continuously monitored campaign performance to improve lead quality and reduce acquisition costs. Every campaign was designed to drive enquiries while strengthening the brand's online presence.",
+    resultsText: "A structured performance marketing campaign that drove a +250% increase in qualified leads and over 100+ customer enquiries across multiple optimised campaigns.",
+    metrics: [
+      { val: "+250%", label: "Increase in Qualified Leads", icon: TrendingUp },
+      { val: "100+", label: "Customer Enquiries Generated", icon: Target },
+      { val: "Ongoing", label: "Performance Marketing Campaign", icon: Timer },
+      { val: "3+", label: "Marketing Campaigns Optimised", icon: Briefcase }
+    ],
+    samples: [
+      { type: "Meta Ads Campaigns", title: "Created conversion-focused Facebook and Instagram campaigns targeting homeowners interested in flooring installation, renovation, and replacement services." },
+      { type: "Creative Strategy", title: "Designed compelling ad creatives, persuasive copywriting, and strong call-to-actions that encouraged users to enquire about flooring solutions." },
+      { type: "Marketing Strategy", title: "Developed a scalable digital marketing roadmap focused on increasing qualified leads, improving campaign performance, and supporting long-term business growth." }
+    ],
+    strategySteps: [
+      { title: "Audience Research", desc: "Identified high-intent audiences based on demographics, interests, homeowner behaviour, renovation activity, and purchasing intent." },
+      { title: "Meta Advertising", desc: "Created multiple campaign structures focused on lead generation, retargeting, and brand awareness while continuously optimising for higher conversion rates." },
+      { title: "Campaign Optimisation", desc: "Regularly monitored campaign performance, tested creatives, refined audience segments, and adjusted budgets to maximise return on ad spend." },
+      { title: "Lead Generation Strategy", desc: "Implemented a structured enquiry funnel designed to increase lead quality while reducing cost per enquiry." },
+      { title: "Performance Reporting", desc: "Tracked campaign metrics including reach, engagement, leads, click-through rate, and overall advertising performance for ongoing optimisation." }
+    ],
+    tools: [
+      "Meta Ads Manager",
+      "Meta Business Suite",
+      "Facebook Lead Forms",
+      "Canva",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "Google Business Profile",
+      "Microsoft Clarity"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions helped us build a structured marketing strategy that consistently generates quality flooring enquiries. Their Meta Ads expertise and ongoing campaign optimisation have significantly improved our online visibility and business growth.",
+      author: "Jim's Flooring",
+      role: "Client"
+    },
+    links: {
+      website: "https://jimsflooring.com.au",
+      instagram: "https://www.instagram.com/jims_flooring_canberra?igsh=MTVkbnhrempiYm0xcA==",
+      facebook: "https://www.facebook.com/share/193GQAYspf/"
     }
   },
   {
@@ -412,71 +347,131 @@ const items = [
     links: {
       website: "https://actroadsidemechanics.com.au",
       instagram: "https://instagram.com/actroadsidemechanics",
-      facebook: "https://facebook.com/actroadsidemechanics"
+      facebook: "https://www.facebook.com/share/195R11byXN/"
     }
   },
   {
-    id: "kaya-driving-school",
-    img: kaya,
-    title: "KAYA Driving School",
-    category: "Automotive & Local Services",
-    cat: "Driving School & Driver Education · Canberra, Australia",
-    location: "Canberra, Australia",
-    industry: "Driving School & Driver Education",
+    id: "aht-homes",
+    img: aht,
+    title: "AHT Homes",
+    category: "Construction & Custom Home Building",
+    cat: "Construction & Custom Home Building · Sydney, NSW, Australia",
+    location: "Sydney, NSW, Australia",
+    industry: "Custom Home Builder",
+    duration: "Social Media Marketing",
+    description: "Helping AHT Homes strengthen its digital presence through strategic social media marketing, premium content creation, and brand storytelling that builds trust with future homeowners across Australia.",
+    services: [
+      "Social Media Management",
+      "Content Strategy",
+      "Creative Post Design",
+      "Reels Strategy",
+      "Brand Identity",
+      "Meta Marketing Support",
+      "Community Growth",
+      "Performance Reporting"
+    ],
+    challenge: "AHT Homes delivers high-quality custom homes, renovations, and extensions, but their social media presence needed to better reflect the premium quality of their work. The objective was to establish a consistent visual identity, showcase completed projects, educate potential homeowners, and build trust through engaging content that resonates with families planning their dream homes.",
+    whatWeDid: "KDN Creative Solutions developed a tailored social media marketing strategy designed specifically for the residential construction industry. We created a premium visual identity, planned content around completed projects, custom home journeys, renovation transformations, construction insights, and client-focused storytelling. Every creative was designed to reinforce the AHT Homes brand while increasing engagement, improving brand recognition, and encouraging enquiry-driven interactions.",
+    resultsText: "Our strategy ensures every post communicates professionalism, craftsmanship, and the quality homeowners can expect from AHT Homes. Delivered 180+ creative assets and published 144+ reels over 12 months of social media management.",
+    metrics: [
+      { val: "180+", label: "Creative Assets Delivered", icon: FileText },
+      { val: "144+", label: "Reels Published", icon: Play },
+      { val: "12 Months", label: "Social Media Management", icon: Timer },
+      { val: "100%", label: "Brand Consistency", icon: Target }
+    ],
+    samples: [
+      { type: "Premium Social Media Designs", title: "Designed visually appealing posts using modern layouts, premium typography, and high-quality imagery that reflects the excellence of AHT Homes." },
+      { type: "Reels Strategy", title: "Planned engaging short-form videos showcasing project progress, completed homes, behind-the-scenes construction, before-and-after transformations, and builder insights." },
+      { type: "Content Calendar", title: "Developed a structured monthly content plan balancing educational, promotional, inspirational, and trust-building content for consistent audience engagement." }
+    ],
+    strategySteps: [
+      { title: "Brand Positioning", desc: "Established a premium social media presence that communicates quality craftsmanship, transparency, and trust." },
+      { title: "Content Strategy", desc: "Created content pillars focused on custom home builds, renovations, extensions, progress, design tips, and stories." },
+      { title: "Creative Direction", desc: "Developed a consistent visual identity featuring elegant layouts, premium colour palettes, and branded templates." },
+      { title: "Audience Engagement", desc: "Planned content designed to encourage saves, shares, comments, and enquiries through educational posts." },
+      { title: "Lead Generation Support", desc: "Created conversion-focused creatives with strong calls-to-action encouraging consultations and project quotes." },
+      { title: "Performance Optimisation", desc: "Implemented a structured schedule and ongoing performance reviews to refine strategy based on behavior." }
+    ],
+    tools: [
+      "Meta Business Suite",
+      "Instagram",
+      "Facebook",
+      "Canva Pro",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Meta Ads Manager",
+      "Google Drive"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions has elevated our social media presence with professional creatives, strategic content planning, and a consistent brand identity that truly reflects the quality of our homes.",
+      author: "AHT Homes Team",
+      role: "Client"
+    },
+    links: {
+      website: "https://ahthomes.com.au",
+      instagram: "https://www.instagram.com/ahthomes_au?igsh=MXU2N3NhbzB6MGk2bw==",
+      facebook: "https://www.facebook.com/share/1GaFioSp6C/"
+    }
+  },
+  {
+    id: "astrorudrax",
+    img: astrorudrax,
+    title: "Astrorudrax",
+    category: "Wellness & Spiritual Services",
+    cat: "Wellness & Spiritual Services · Australia",
+    location: "Australia",
+    industry: "Wellness & Spiritual Services",
     duration: "Website Completed in 10 Days · Digital Marketing: Ongoing",
-    description: "KAYA Driving School partnered with KDN Creative Solutions from the very beginning to build a strong digital foundation. We developed a premium website, established their online presence, optimised their Google Business Profile, and executed high-performing Google Ads and Meta Ads campaigns that helped the business achieve top Google Ads rankings and generate consistent student enquiries across Canberra.",
+    description: "From launching a brand-new website to creating a complete digital marketing ecosystem, we helped Astrorudrax establish a professional online presence, attract qualified enquiries, and build long-term credibility through strategic branding, Meta Ads, Google Business Profile optimisation, and performance-driven marketing.",
     services: [
       "Brand Strategy",
       "Website Design & Development",
-      "Google Ads Management",
       "Meta Ads Campaigns",
       "Google Business Profile Optimisation",
-      "Local SEO Strategy",
       "Digital Marketing Strategy",
-      "Lead Generation",
-      "Social Media Setup"
+      "Content & Creative Direction",
+      "Social Media Setup",
+      "Lead Generation"
     ],
-    challenge: "KAYA Driving School was launching as a brand-new business in the competitive Canberra market. The objective was to build a trusted brand, establish a professional online presence, and generate consistent driving lesson bookings from day one.",
-    whatWeDid: "We designed and developed a premium, mobile-friendly website, created a professional brand identity and online presence, optimised the Google Business Profile for local visibility, launched high-converting Google Ads campaigns, managed Meta Ads to generate quality student enquiries, implemented Local SEO strategies, built a scalable lead generation system, and continuously monitored and optimised campaign performance.",
-    resultsText: "Achieved top Google Ads rankings for high-intent keywords, generated consistent, high-quality student enquiries, increased website traffic and booking conversions, and strengthened local visibility through Google Business Profile.",
+    challenge: "Astrorudrax was a newly established astrology brand with no digital presence. The business needed a professional identity, a conversion-focused website, and a marketing strategy capable of building trust while generating consistent enquiries in a competitive niche.",
+    whatWeDid: "We designed and developed a premium SEO-friendly website, built a professional brand identity and digital presence, optimised the Google Business Profile for local visibility, planned and executed high-performing Meta Ads campaigns, developed lead generation and conversion strategies, created content direction for social media growth, and implemented tracking and performance optimisation.",
+    resultsText: "Professional website launched successfully, increased online visibility across Google and Meta, generated consistent enquiries through paid advertising, and built strong brand credibility and customer trust.",
     metrics: [
-      { val: "#1", label: "Top Google Ads Position", icon: TrendingUp },
-      { val: "500+", label: "Qualified Student Leads", icon: Users },
-      { val: "40%+", label: "Increase in Enquiries", icon: Target },
-      { val: "Top", label: "Local Google Business Visibility", icon: Globe }
+      { val: "+110%", label: "Online Visibility", icon: TrendingUp },
+      { val: "300+", label: "Website Visitors", icon: Users },
+      { val: "60+", label: "Days Growth Campaign", icon: Timer },
+      { val: "300+", label: "Qualified Leads Generated", icon: Target }
     ],
     samples: [
-      { type: "Premium Business Website", title: "Designed to build trust and convert visitors into lesson bookings." },
-      { type: "Google Ads Campaigns", title: "Optimised search campaigns delivering top ad placements and quality leads." },
-      { type: "Meta Ads Campaigns", title: "Facebook and Instagram campaigns focused on awareness and student enquiries." },
-      { type: "Google Business Profile", title: "Fully optimised profile to improve local search visibility and credibility." }
+      { type: "Premium Business Website", title: "A fast, responsive, SEO-optimised website designed to convert visitors into consultation enquiries." },
+      { type: "Meta Ads Campaigns", title: "Targeted campaigns focused on generating high-quality leads while maintaining efficient ad spend." },
+      { type: "Google Business Profile", title: "Optimised listing with accurate business information, service optimisation, and improved local search visibility." }
     ],
     strategySteps: [
-      { title: "Website Development", desc: "Designed and built a mobile-friendly premium site with conversion-focused booking CTAs." },
-      { title: "Google Ads Optimisation", desc: "Constructed search campaigns targeting high-intent local driving lesson queries." },
-      { title: "Meta Advertising", desc: "Developed targeted social campaigns on Facebook/Instagram to build local awareness." },
-      { title: "Google Business Profile Optimisation", desc: "Secured high local listings by updating details, categories, and reviews." },
-      { title: "Local SEO Strategy", desc: "Structured on-page keywords and listings metadata for top search ranking." },
-      { title: "Lead Generation System", desc: "Implemented contact pathways to nurture enquiries from first-click to booking." }
+      { title: "Website Development", desc: "Designed and built a fast, responsive, SEO-optimized business website." },
+      { title: "Digital Marketing Strategy", desc: "Developed a comprehensive launch plan integrating social content and paid ads." },
+      { title: "Meta Advertising", desc: "Ran targeted campaigns designed to attract interest in spiritual readings." },
+      { title: "Google Business Optimisation", desc: "Corrected local profile keywords, listing photos, and patient reviews." },
+      { title: "Brand Positioning", desc: "Established a consistent trust-focused messaging across all profiles." }
     ],
     tools: [
-      "Google Ads",
+      "Website Development",
       "Meta Ads Manager",
       "Google Business Profile",
       "Google Analytics",
-      "Google Search Console",
       "Adobe",
-      "Meta Business Suite"
+      "Meta Business Suite",
+      "Google Search Console"
     ],
     testimonial: {
-      quote: "We were spending a lot of money on Google without knowing where it went. KDN cleaned up our account and got us a steady flow of local student bookings.",
-      author: "KAYA Driving School",
-      role: "Director"
+      quote: "KDN Creative Solutions gave us a content playbook that instantly changed how we get bookings. The script guidelines and DM funnel saved us hours of manual typing.",
+      author: "Astrorudrax Team",
+      role: "Founder & Lead Astrologer"
     },
     links: {
-      website: "https://kayadrivingschool.com.au",
-      instagram: "https://instagram.com/kayadrivingschool",
-      facebook: "https://facebook.com/kayadrivingschool"
+      website: "https://astrorudrax.com",
+      instagram: "https://www.instagram.com/astrorudrax?igsh=c3pxNnFoaGc1aWJj",
+      facebook: "https://www.facebook.com/share/1Bnc8ZSmyV/"
     }
   },
   {
@@ -540,70 +535,8 @@ const items = [
     },
     links: {
       website: "https://samvaadcare.com",
-      instagram: "https://instagram.com/samvaadcare",
-      facebook: "https://facebook.com/samvaadcare"
-    }
-  },
-  {
-    id: "jims-flooring",
-    img: jims,
-    title: "Jim's Flooring",
-    category: "Home Improvement & Flooring",
-    cat: "Flooring & Home Improvement · Australia",
-    location: "Australia",
-    industry: "Flooring & Home Improvement",
-    duration: "Ongoing Digital Marketing Campaign",
-    description: "Helping an Australian flooring company generate more qualified enquiries through high-performing Meta Ads campaigns, audience targeting, and strategic digital marketing designed to increase brand awareness, customer enquiries, and business growth.",
-    services: [
-      "Meta Ads Management",
-      "Lead Generation Campaigns",
-      "Marketing Strategy",
-      "Audience Research & Targeting",
-      "Campaign Optimisation",
-      "Creative Strategy",
-      "Performance Tracking",
-      "Business Growth Consulting"
-    ],
-    challenge: "Jim's Flooring wanted to generate more qualified flooring enquiries while improving the performance of their online advertising. Their business needed a structured Meta Ads strategy capable of reaching homeowners actively looking for flooring solutions while maximising advertising return on investment and increasing overall brand visibility across Australia.",
-    whatWeDid: "KDN Creative Solutions developed a data-driven performance marketing strategy focused on lead generation and business growth. We researched the ideal customer audience, built high-converting Meta Ads campaigns, optimised creative assets, refined audience targeting, and continuously monitored campaign performance to improve lead quality and reduce acquisition costs. Every campaign was designed to drive enquiries while strengthening the brand's online presence.",
-    resultsText: "A structured performance marketing campaign that drove a +250% increase in qualified leads and over 100+ customer enquiries across multiple optimised campaigns.",
-    metrics: [
-      { val: "+250%", label: "Increase in Qualified Leads", icon: TrendingUp },
-      { val: "100+", label: "Customer Enquiries Generated", icon: Target },
-      { val: "Ongoing", label: "Performance Marketing Campaign", icon: Timer },
-      { val: "3+", label: "Marketing Campaigns Optimised", icon: Briefcase }
-    ],
-    samples: [
-      { type: "Meta Ads Campaigns", title: "Created conversion-focused Facebook and Instagram campaigns targeting homeowners interested in flooring installation, renovation, and replacement services." },
-      { type: "Creative Strategy", title: "Designed compelling ad creatives, persuasive copywriting, and strong call-to-actions that encouraged users to enquire about flooring solutions." },
-      { type: "Marketing Strategy", title: "Developed a scalable digital marketing roadmap focused on increasing qualified leads, improving campaign performance, and supporting long-term business growth." }
-    ],
-    strategySteps: [
-      { title: "Audience Research", desc: "Identified high-intent audiences based on demographics, interests, homeowner behaviour, renovation activity, and purchasing intent." },
-      { title: "Meta Advertising", desc: "Created multiple campaign structures focused on lead generation, retargeting, and brand awareness while continuously optimising for higher conversion rates." },
-      { title: "Campaign Optimisation", desc: "Regularly monitored campaign performance, tested creatives, refined audience segments, and adjusted budgets to maximise return on ad spend." },
-      { title: "Lead Generation Strategy", desc: "Implemented a structured enquiry funnel designed to increase lead quality while reducing cost per enquiry." },
-      { title: "Performance Reporting", desc: "Tracked campaign metrics including reach, engagement, leads, click-through rate, and overall advertising performance for ongoing optimisation." }
-    ],
-    tools: [
-      "Meta Ads Manager",
-      "Meta Business Suite",
-      "Facebook Lead Forms",
-      "Canva",
-      "Google Analytics 4",
-      "Google Tag Manager",
-      "Google Business Profile",
-      "Microsoft Clarity"
-    ],
-    testimonial: {
-      quote: "KDN Creative Solutions helped us build a structured marketing strategy that consistently generates quality flooring enquiries. Their Meta Ads expertise and ongoing campaign optimisation have significantly improved our online visibility and business growth.",
-      author: "Jim's Flooring",
-      role: "Client"
-    },
-    links: {
-      website: "https://jimsflooring.com.au",
-      instagram: "https://instagram.com/jimsflooring",
-      facebook: "https://facebook.com/jimsflooring"
+      instagram: "https://www.instagram.com/samvaad.care?igsh=OGdyc2Iza2ZjaHYz",
+      facebook: "https://www.facebook.com/share/1ExvDou4m9/"
     }
   },
   {
@@ -662,8 +595,75 @@ const items = [
     },
     links: {
       website: "https://kiddosstyle.com",
-      instagram: "https://instagram.com/kiddosstyle",
-      facebook: "https://facebook.com/kiddosstyle"
+      instagram: "https://www.instagram.com/kiddos_kidsstyle?igsh=MW9iYmJwazRmc2Nvcg==",
+      facebook: "https://www.facebook.com/share/1Bjshf1P2i/"
+    }
+  },
+  {
+    id: "patel-traders",
+    img: pateltraders,
+    title: "Patel Traders",
+    category: "Website Development & Digital Marketing",
+    cat: "Educational Supplies & Trading · Gujarat, India",
+    location: "Gujarat, India",
+    industry: "Educational Supplies & Trading",
+    duration: "Website Completed in 20 Days · Ongoing Digital Marketing",
+    description: "A complete digital transformation for Patel Traders, combining a modern business website with strategic digital marketing to increase online visibility, showcase educational products, and generate quality business enquiries from schools, colleges, and institutions.",
+    services: [
+      "Website Design",
+      "Website Development",
+      "UI/UX Design",
+      "Product Catalogue Development",
+      "Meta Ads Management",
+      "Social Media Management",
+      "Creative Design",
+      "Content Marketing",
+      "Lead Generation",
+      "Performance Marketing",
+      "Brand Strategy"
+    ],
+    challenge: "Patel Traders needed more than just a website. The company required a professional digital presence capable of showcasing hundreds of educational products while also attracting schools, colleges, coaching institutes, and educational organisations through strategic online marketing. The objective was to build brand credibility, improve visibility, and generate consistent business enquiries.",
+    whatWeDid: "KDN Creative Solutions designed and developed a modern business website featuring organised product categories, responsive layouts, enquiry forms, and an intuitive user experience. Alongside the website launch, we implemented an ongoing digital marketing strategy that includes Meta advertising, social media management, creative content, and performance marketing to increase brand awareness and generate qualified leads.",
+    resultsText: "The website has provided Patel Traders with a strong professional online presence, making it easier for customers to browse products and submit enquiries. Through continuous digital marketing efforts, the brand has increased its online visibility, strengthened customer engagement, and established a scalable foundation for long-term business growth.",
+    metrics: [
+      { val: "500+", label: "Educational Supplies Products", icon: FileText },
+      { val: "20 Days", label: "Website Design to Launch", icon: Timer },
+      { val: "Ongoing", label: "Digital Marketing Campaigns", icon: Users },
+      { val: "95+", label: "Website Performance Score", icon: TrendingUp }
+    ],
+    samples: [
+      { type: "Business Website", title: "Designed and developed a responsive website showcasing educational supplies, laboratory products, and institutional solutions." },
+      { type: "Product Catalogue", title: "Created structured product pages allowing customers to easily browse multiple categories and request quotations." },
+      { type: "Social Media Marketing", title: "Designed engaging creatives and managed social media campaigns to improve brand visibility and audience engagement." },
+      { type: "Meta Advertising", title: "Executed targeted advertising campaigns focused on increasing product awareness, generating enquiries, and reaching educational institutions." }
+    ],
+    strategySteps: [
+      { title: "Website Strategy", desc: "Built a professional business website focused on user experience, product presentation, and enquiry generation." },
+      { title: "Brand Positioning", desc: "Established a consistent digital identity across the website and social media platforms." },
+      { title: "Performance Marketing", desc: "Launched Meta Ads campaigns targeting schools, colleges, educational institutions, and wholesale buyers." },
+      { title: "Content Strategy", desc: "Created product-focused creatives and informative content to increase customer engagement and brand awareness." },
+      { title: "Continuous Optimisation", desc: "Regularly analyse campaign performance, optimise creatives, and improve website performance to maximise enquiry generation." }
+    ],
+    tools: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Figma",
+      "Meta Business Suite",
+      "Meta Ads Manager",
+      "Canva",
+      "Google Analytics",
+      "Google Search Console"
+    ],
+    testimonial: {
+      quote: "KDN gave our business a proper online presence. Customers can now find us easily and contact us directly through the website.",
+      author: "Patel Traders Team",
+      role: "Managing Director"
+    },
+    links: {
+      website: "https://www.pateltradersguj.in",
+      instagram: "https://www.instagram.com/pateltradersguj?igsh=MXF5dHhlejdpNmRoMw==",
+      facebook: ""
     }
   },
   {

@@ -118,7 +118,7 @@ function Contact() {
 
       if (!serviceId || !templateId || !publicKey) {
         console.error("EmailJS credentials are missing in env");
-        setSubmitError("Email configuration is missing. Please contact hello@kdncreativesolutions.com directly.");
+        setSubmitError("Email configuration is missing. Please contact kdncreativesolutions@gmail.com directly.");
         setIsSubmitting(false);
         return;
       }
