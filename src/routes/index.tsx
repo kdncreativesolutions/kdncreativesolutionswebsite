@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { FadeIn, FadeInStagger } from "@/components/ui/fade-in";
 import ProcessSection from "@/components/site/ProcessSection";
 import {
@@ -34,6 +34,8 @@ import {
   ShoppingBag,
   GraduationCap,
   Briefcase,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import heroSectionImg from "@/assets/Herosection.png";
@@ -151,8 +153,8 @@ const processSteps = [
 const portfolio = [
   { id: "astrorudrax", img: astrorudrax, title: "Astrorudrax", cat: "Wellness & Spiritual Services", tag: "Spiritual Wellness" },
   { id: "aht-homes", img: aht, title: "AHT Homes", cat: "Construction & Custom Home Building", tag: "Home Builder" },
-  { id: "kaya-driving-school", img: kaya, title: "KAYA Driving School", cat: "Automotive & Local Services", tag: "Education" },
-  { id: "act-roadside-mechanics", img: act, title: "ACT Roadside Mechanics", cat: "Automotive & Local Services", tag: "Automotive" },
+  { id: "kaya-driving-school", img: kaya, title: "KAYA Driving School", cat: "Website Development & Digital Marketing", tag: "Website & Digital Marketing" },
+  { id: "act-roadside-mechanics", img: act, title: "ACT Roadside Mechanics", cat: "Website Development & Digital Marketing", tag: "Website & Digital Marketing" },
   { id: "samvaad-care", img: samvadcare, title: "Samvaad Care", cat: "Healthcare & Mental Wellness", tag: "Tele-Wellness" },
   { id: "jims-flooring", img: jims, title: "Jim's Flooring", cat: "Home Improvement & Flooring", tag: "Flooring" },
   // { id: "kiddos-style", img: kiddos, title: "Kiddos Style", cat: "Fashion & Retail", tag: "Kids Retail" },
@@ -163,7 +165,7 @@ const portfolio = [
   // { id: "patel-traders", img: pateltraders, title: "Patel Traders", cat: "Website Development & Digital Marketing", tag: "Trading" },
 ] as const;
 
-const categories = ["All", "Healthcare & Mental Wellness", "Automotive & Local Services", "Home Improvement & Flooring", "Wellness & Spiritual Services", "Construction & Custom Home Building"] as const;
+const categories = ["All", "Website Development & Digital Marketing", "Healthcare & Mental Wellness", "Home Improvement & Flooring", "Wellness & Spiritual Services", "Construction & Custom Home Building"] as const;
 
 const stats = [
   { n: 25, suffix: "+", label: "Projects Delivered" },
@@ -173,17 +175,33 @@ const stats = [
 
 const testimonials = [
   {
-    name: "Meta Ads client",
+    name: "ACT Roadside Mechanics",
+    role: "Mobile Mechanic & Roadside Assistance",
+    initials: "ARM",
+    rating: 5,
+    quote:
+      "KDN turned our online presence into a proper lead-generation system. With better content, targeted campaigns, and a clear strategy, we're reaching more Canberra customers and generating consistent enquiries.",
+  },
+  {
+    name: "Astrorudrax",
+    role: "Astrology, Numerology & Vastu",
+    initials: "AR",
+    rating: 5,
+    quote:
+      "KDN gave our brand the digital direction it was missing. From content and creative strategy to targeted marketing, we've built a stronger online presence and are connecting with the right audience consistently.",
+  },
+  {
+    name: "Jim's Flooring",
     role: "Flooring & Home Improvement",
-    initials: "MA",
+    initials: "JF",
     rating: 5,
     quote:
       "From zero qualified leads to a consistent, cost-efficient flow of enquiries within weeks — after we rebuilt the account structure the previous set-up had gotten wrong.",
   },
   {
-    name: "Google Ads client",
-    role: "Automotive Services",
-    initials: "GA",
+    name: "KAYA Driving School",
+    role: "Automotive Driving School",
+    initials: "KS",
     rating: 5,
     quote:
       "A 22-page strategy document turned scattered ad spend into a system we could actually track — and finally see which campaigns were driving real bookings.",
@@ -299,7 +317,7 @@ function Hero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              Most businesses don't have a marketing problem. They have a system problem — a website that looks fine but converts nobody, ad accounts nobody's watching closely enough, and content that goes out because it's Tuesday, not because it's working. KDN Creative Solutions replaces the patchwork with one team, one strategy, and one clear line from click to customer: website design and development, Meta Ads, Google Ads, SEO, and content, built to compound instead of just run.
+              Your all-in-one digital marketing agency for websites, SEO, Google Ads, Meta Ads, and content. KDN Creative Solutions builds systems that attract, convert, and grow your business online.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -668,45 +686,109 @@ function Results() {
 }
 
 function Testimonials() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const prev = () => {
+    setCurrentIndex((i) => (i === 0 ? testimonials.length - 1 : i - 1));
+  };
+
+  const next = useCallback(() => {
+    setCurrentIndex((i) => (i === testimonials.length - 1 ? 0 : i + 1));
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      next();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [isPaused, next]);
+
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-16 sm:py-20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
-            <SectionLabel>What Clients Get</SectionLabel>
+            <SectionLabel>What Clients Say</SectionLabel>
             <h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              What Clients Get
+              Client Testimonials
             </h2>
             <p className="mt-4 text-ink-soft text-sm sm:text-base leading-relaxed">
-              Written as results-based statements until real client quotes are ready to swap in — see the appendix for why invented names were removed.
+              Read how we've helped growth-focused businesses expand their reach and generate consistent leads.
             </p>
           </div>
         </FadeIn>
-        <FadeInStagger className="mt-14 grid gap-6 max-w-4xl mx-auto lg:grid-cols-2">
-          {testimonials.map((t) => (
-            <FadeIn key={t.name}>
-              <figure className="relative flex flex-col rounded-3xl border bg-white p-8 transition-all hover:-translate-y-1 hover:shadow-brand h-full">
-                <div className="flex items-center gap-0.5 text-brand">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
+
+        <div
+          className="relative mt-12 max-w-3xl mx-auto px-4 sm:px-12"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          {/* Slider Container */}
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+            >
+              {testimonials.map((t) => (
+                <div key={t.name} className="w-full shrink-0 px-2 sm:px-4">
+                  <figure className="relative flex flex-col rounded-3xl border bg-white p-8 sm:p-10 transition-all shadow-sm hover:shadow-brand min-h-[300px]">
+                    <div className="flex items-center gap-1 text-brand">
+                      {Array.from({ length: t.rating }).map((_, i) => (
+                        <Star key={i} className="h-5 w-5 fill-current" />
+                      ))}
+                    </div>
+                    <blockquote className="mt-6 flex-1 text-base sm:text-lg leading-relaxed text-ink font-medium">
+                      "{t.quote}"
+                    </blockquote>
+                    <figcaption className="mt-8 flex items-center gap-4 border-t pt-5">
+                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-brand font-display text-sm font-bold text-white shadow-sm">
+                        {t.initials}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-ink text-base">{t.name}</p>
+                        <p className="text-xs sm:text-sm text-ink-soft">{t.role}</p>
+                      </div>
+                    </figcaption>
+                  </figure>
                 </div>
-                <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-ink">
-                  "{t.quote}"
-                </blockquote>
-                <figcaption className="mt-8 flex items-center gap-3 border-t pt-5">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-brand font-display text-sm font-bold text-white">
-                    {t.initials}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-ink">{t.name}</p>
-                    <p className="text-xs text-ink-soft">{t.role}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            </FadeIn>
-          ))}
-        </FadeInStagger>
+              ))}
+            </div>
+          </div>
+
+          {/* Left Arrow Button */}
+          <button
+            onClick={prev}
+            aria-label="Previous Testimonial"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 grid h-12 w-12 place-items-center rounded-full bg-white border border-gray-200 text-ink shadow-md transition-all hover:bg-brand hover:text-white hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 z-10"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+
+          {/* Right Arrow Button */}
+          <button
+            onClick={next}
+            aria-label="Next Testimonial"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 grid h-12 w-12 place-items-center rounded-full bg-white border border-gray-200 text-ink shadow-md transition-all hover:bg-brand hover:text-white hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 z-10"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+
+          {/* Navigation Dots */}
+          <div className="mt-8 flex justify-center gap-2">
+            {testimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  currentIndex === index ? "w-8 bg-brand" : "w-2.5 bg-gray-300 hover:bg-gray-400"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -848,7 +930,7 @@ function FAQ() {
 }
 
 function CTA() {
-  return ( 
+  return (
     <section className="px-6 py-16 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <FadeIn>

@@ -80,11 +80,8 @@ function About() {
                   <span className="absolute left-0 bottom-2 h-2.5 w-full bg-brand/10 -z-10 rounded-full" />
                 </span>
               </h1>
-              <p className="max-w-xl text-lg leading-relaxed text-ink-soft mt-6">
-                KDN Creative Solutions exists for one reason: too many businesses are paying for marketing that was never built to compound. A website from one vendor, ads from another, content from a third - none of them talking to each other, none of them accountable for the number that actually matters. KDN was built to close that gap: one team across strategy, design, development, and performance marketing, moving from a single plan instead of three disconnected briefs.
-              </p>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft mb-6">
-                Delivering end-to-end campaign management, strategy, and creative for clients built across Melbourne, Canberra, and Sydney, and India — and structured to run projects for flooring showrooms, driving schools, restaurants, wellness platforms, and retail brands at the same time, without any of them losing the attention their business deserves.
+              <p className="max-w-xl text-lg leading-relaxed text-ink-soft my-6">
+                KDN Creative Solutions is a full-service digital marketing agency helping businesses grow with website design, web development, SEO, Google Ads, Meta Ads, and content marketing. We create data-driven strategies that increase traffic, generate leads, and deliver measurable business growth across Australia and India. 
               </p>
 
               {/* Micro Pillars */}

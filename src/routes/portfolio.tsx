@@ -162,8 +162,8 @@ const items = [
     id: "kaya-driving-school",
     img: kaya,
     title: "KAYA Driving School",
-    category: "Automotive & Local Services",
-    cat: "Driving School & Driver Education · Canberra, Australia",
+    category: "Website Development & Digital Marketing",
+    cat: "Website Development & Digital Marketing · Canberra, Australia",
     location: "Canberra, Australia",
     industry: "Driving School & Driver Education",
     duration: "Website Completed in 10 Days · Digital Marketing: Ongoing",
@@ -288,8 +288,8 @@ const items = [
     id: "act-roadside-mechanics",
     img: act,
     title: "ACT Roadside Mechanics",
-    category: "Automotive & Local Services",
-    cat: "Mobile Mechanic & Roadside Assistance · Canberra, ACT, Australia",
+    category: "Website Development & Digital Marketing",
+    cat: "Website Development & Digital Marketing · Canberra, ACT, Australia",
     location: "Canberra, ACT, Australia",
     industry: "Mobile Mechanic & Roadside Assistance",
     duration: "90-Day Digital Growth Project",
@@ -594,7 +594,7 @@ const items = [
       role: "Store Owner"
     },
     links: {
-      website: "https://kiddosstyle.com",
+      website: "",
       instagram: "https://www.instagram.com/kiddos_kidsstyle?igsh=MW9iYmJwazRmc2Nvcg==",
       facebook: "https://www.facebook.com/share/1Bjshf1P2i/"
     }
@@ -887,7 +887,6 @@ const filterTags = [
   "All",
   "Website Development & Digital Marketing",
   "Home Improvement & Flooring",
-  "Automotive & Local Services",
   "Healthcare & Mental Wellness",
   "Fashion & Retail",
   "Wellness & Spiritual Services",

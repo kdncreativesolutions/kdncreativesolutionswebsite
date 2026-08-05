@@ -112,9 +112,9 @@ function Contact() {
       setIsSubmitting(true);
       setSubmitError(null);
 
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+      const serviceId = "service_b1f077t";
+      const templateId = "template_pyvv3i8";
+      const publicKey = "OHCZoFNOE9iKqxS3m";
 
       if (!serviceId || !templateId || !publicKey) {
         console.error("EmailJS credentials are missing in env");
