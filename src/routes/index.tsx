@@ -724,6 +724,8 @@ function Testimonials() {
           className="relative mt-12 max-w-3xl mx-auto px-4 sm:px-12"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+        // onTouchStart={() => setIsPaused(true)}
+        // onTouchEnd={() => setIsPaused(false)}
         >
           {/* Slider Container */}
           <div className="overflow-hidden">
@@ -761,7 +763,7 @@ function Testimonials() {
           <button
             onClick={prev}
             aria-label="Previous Testimonial"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 grid h-12 w-12 place-items-center rounded-full bg-white border border-gray-200 text-ink shadow-md transition-all hover:bg-brand hover:text-white hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 z-10"
+            className="hidden sm:grid absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 h-12 w-12 place-items-center rounded-full bg-white border border-gray-200 text-ink shadow-md transition-all hover:bg-brand hover:text-white hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 z-10"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -770,7 +772,7 @@ function Testimonials() {
           <button
             onClick={next}
             aria-label="Next Testimonial"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 grid h-12 w-12 place-items-center rounded-full bg-white border border-gray-200 text-ink shadow-md transition-all hover:bg-brand hover:text-white hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 z-10"
+            className="hidden sm:grid absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 h-12 w-12 place-items-center rounded-full bg-white border border-gray-200 text-ink shadow-md transition-all hover:bg-brand hover:text-white hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 z-10"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
@@ -782,9 +784,8 @@ function Testimonials() {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 aria-label={`Go to slide ${index + 1}`}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  currentIndex === index ? "w-8 bg-brand" : "w-2.5 bg-gray-300 hover:bg-gray-400"
-                }`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${currentIndex === index ? "w-8 bg-brand" : "w-2.5 bg-gray-300 hover:bg-gray-400"
+                  }`}
               />
             ))}
           </div>
