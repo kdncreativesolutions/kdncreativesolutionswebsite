@@ -33,11 +33,11 @@ const serviceOptions = [
 ];
 
 const budgetOptions = [
-  "Under $5k",
-  "$5k – $15k",
-  "$15k – $30k",
-  "$30k+",
-  "Not sure yet"
+  "Under $500",
+  "$500-$1000",
+  "$1000-$1500",
+  "Above $1500",
+  "Not sure let's discuss"
 ];
 
 function Contact() {
@@ -50,7 +50,7 @@ function Contact() {
     email: "",
     phone: "",
     service: "",
-    budget: "$5k – $15k",
+    budget: "Under $500",
     message: ""
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});

@@ -26,7 +26,9 @@ import {
   Palette,
   Search,
   Building2,
-  LineChart
+  LineChart,
+  LayoutGrid,
+  X
 } from "lucide-react";
 import workHero from "@/assets/work-hero.png";
 import samvadcare from "@/assets/samvadd-care.jpeg";
@@ -41,10 +43,66 @@ import fitbee from "@/assets/fitbee.jpeg";
 import kiddos from "@/assets/kiddos.jpeg";
 import jims from "@/assets/jims.png";
 import aht from "@/assets/aht.png";
+import bharat from "@/assets/bharat.jpg";
+import blaze from "@/assets/blaze.jpg";
+import deepOneCover from "@/assets/Deep images/Deep one crm cover page.jpg";
+import deepOneHero from "@/assets/Deep images/hero.jpg";
+import deepOneHero1 from "@/assets/Deep images/hero-1.jpg";
+import deepOneHero2 from "@/assets/Deep images/hero-2.jpg";
+import deepOneAdmin from "@/assets/Deep images/Admin Pannel.jpg";
+import invoiceFlowCover from "@/assets/Invoice Flow crm/Invoice Flow crm cover page.jpg";
+import invoiceFlowHero from "@/assets/Invoice Flow crm/hero image.jpg";
+import invoiceFlowReports from "@/assets/Invoice Flow crm/Reports & Analytics.jpg";
+import invoiceFlowReview from "@/assets/Invoice Flow crm/Review Quotation.jpg";
+import invoiceFlowAccess from "@/assets/Invoice Flow crm/Role Based Access.jpg";
+import invoiceFlowTax from "@/assets/Invoice Flow crm/tax invoice.jpg";
+import invoiceFlowVendor from "@/assets/Invoice Flow crm/vendor management.jpg";
 import { FadeIn, FadeInStagger } from "@/components/ui/fade-in";
 
 const getSampleConfig = (type: string, title: string) => {
   const t = type.toLowerCase();
+
+  if (t.includes("factory") || t.includes("payroll") || t.includes("review") || t.includes("control")) {
+    return {
+      title: type,
+      icon: CheckCircle,
+      features: ["Automated Calculations", "Role-Based Access", "Audit Control", "Fast Data Entry"],
+      tag: "Operations & Control",
+      tagIcon: CheckCircle,
+      color: "emerald",
+      iconBg: "bg-emerald-100 text-emerald-700",
+      tagBg: "bg-emerald-50 text-emerald-700 border-emerald-100",
+      cardBorder: "border-emerald-100 hover:border-emerald-200"
+    };
+  }
+
+  if (t.includes("costing") || t.includes("billing") || t.includes("ingestion") || t.includes("extraction")) {
+    return {
+      title: type,
+      icon: Sparkles,
+      features: ["Smart Automation", "GST & Tax Ready", "Accurate Records", "Document Sharing"],
+      tag: "Automation & Billing",
+      tagIcon: Sparkles,
+      color: "indigo",
+      iconBg: "bg-indigo-100 text-indigo-700",
+      tagBg: "bg-indigo-50 text-indigo-700 border-indigo-100",
+      cardBorder: "border-indigo-100 hover:border-indigo-200"
+    };
+  }
+
+  if (t.includes("b2b") || t.includes("portal") || t.includes("reporting")) {
+    return {
+      title: type,
+      icon: LayoutGrid,
+      features: ["Live Sync", "Role-Based Views", "Instant Reporting", "Scalable Architecture"],
+      tag: "Portal & Reporting",
+      tagIcon: LayoutGrid,
+      color: "purple",
+      iconBg: "bg-purple-100 text-purple-700",
+      tagBg: "bg-purple-50 text-purple-700 border-purple-100",
+      cardBorder: "border-purple-100 hover:border-purple-200"
+    };
+  }
 
   if (t.includes("website") || t.includes("web") || t.includes("development")) {
     return {
@@ -57,6 +115,20 @@ const getSampleConfig = (type: string, title: string) => {
       iconBg: "bg-purple-100 text-purple-700",
       tagBg: "bg-purple-50 text-purple-700 border-purple-100",
       cardBorder: "border-purple-100 hover:border-purple-200"
+    };
+  }
+
+  if (t.includes("social media")) {
+    return {
+      title: "Social Media",
+      icon: Instagram,
+      features: ["Educational Content", "Branded Visuals", "Profile Optimisation", "Ongoing Support"],
+      tag: "Social Media",
+      tagIcon: Instagram,
+      color: "blue",
+      iconBg: "bg-blue-100 text-blue-700",
+      tagBg: "bg-blue-50 text-blue-700 border-blue-100",
+      cardBorder: "border-blue-100 hover:border-blue-200"
     };
   }
 
@@ -157,12 +229,431 @@ export const Route = createFileRoute("/portfolio")({
   component: Portfolio,
 });
 
-const items = [
+const rawItems = [
+  {
+    id: "deep-one",
+    img: deepOneCover,
+    title: "Deep One: Apparel Manufacturing ERP & B2B Wholesale Portal",
+    category: "CRM or ERP Development",
+    cat: "Apparel Manufacturing & Wholesale · India",
+    location: "India",
+    industry: "Apparel Manufacturing & Wholesale",
+    duration: "Custom ERP + B2B Ordering Portal",
+    description: "From the karigar's piece count to the buyer's showroom order, we built one connected system that runs payroll, costing, GST billing and wholesale ordering for a garment manufacturer.",
+    services: [
+      "Piece-Rate Payroll",
+      "GST Invoicing (CGST, SGST, IGST)",
+      "Live Inventory Sync",
+      "WhatsApp Document Sharing",
+      "Garment Costing Books",
+      "B2B Wholesale Portal",
+      "Automated Delivery Challans",
+      "Google Drive Backups"
+    ],
+    challenge: "Garment manufacturing runs on fine detail: every stitched piece is counted, every karigar is paid by output, and every fabric purchase affects the cost of the final garment. Deep One was managing this across registers, spreadsheets and calls, which slowed month-end payroll, made costing inconsistent and left billing for two firms prone to mistakes. On the sales side, showroom buyers placed orders by phone or message, so stock availability was unclear and every order had to be re-entered by hand.",
+    whatWeDid: "KDN Creative Solutions built DEEP ONE ERP and the ESHOP B2B Portal as one connected product so information is entered once and flows everywhere. Factory payroll for in-house karigars and external jobbers is calculated from piece-rate work on twice-monthly cycles; separate General and Libas costing books track raw material inwards to finished garments; multi-firm GST invoicing serves Deep Creation and Abaj Creation; and buyers log in with a buyer code to order against live stock with automatic ERP challan generation and Google Drive backups.",
+    resultsText: "Payroll and earnings calculations are automated at every salary cycle, costing is consistent across both books, and multi-firm GST invoices and delivery challans are generated with fewer errors. Showroom buyers see live stock and order directly without manual re-entry, backed by role-based PIN access and automated Google Drive backups.",
+    metrics: [
+      { val: "2-in-1", label: "ERP & B2B Wholesale Portal", icon: Building2 },
+      { val: "Piece-Rate", label: "Karigar & Jobber Payroll", icon: Users },
+      { val: "Multi-Firm", label: "CGST, SGST & IGST Billing", icon: FileText },
+      { val: "Live Sync", label: "Atomic Stock & Drive Backups", icon: TrendingUp }
+    ],
+    samples: [
+      {
+        type: "Factory & Payroll",
+        title: "Piece-rate labour payroll for in-house karigars and external jobbers with twice-monthly salary cycles, role-based PIN access, and keyboard-first entry.",
+        features: ["Piece-Rate Payroll", "Twice-Monthly Cycles", "Role-Based PIN Access", "Keyboard-First Entry"],
+        tag: "FACTORY & PAYROLL"
+      },
+      {
+        type: "Production, Costing & Billing",
+        title: "Raw material inwards, multi-book garment costing (General & Libas) with voice-assisted entry, multi-firm GST invoicing, and WhatsApp PDF sharing.",
+        features: ["General & Libas Costing", "Voice-Assisted Entry", "Multi-Firm GST Billing", "WhatsApp PDF & Excel"],
+        tag: "COSTING & BILLING"
+      },
+      {
+        type: "B2B Wholesale Ordering",
+        title: "Showroom buyer-code login with segmented catalogues and pricing, real-time atomic stock deduction, and automatic ERP delivery challans.",
+        features: ["Buyer-Code Login", "Segmented Pricing", "Atomic Stock Sync", "Auto Delivery Challans"],
+        tag: "B2B PORTAL"
+      }
+    ],
+    galleryCaption: "One system for the factory floor, the accounts desk and the showroom.",
+    gallery: [
+      {
+        src: deepOneHero,
+        title: "ERP Operations & Payroll Dashboard",
+        alt: "Deep One ERP piece-rate payroll dashboard for apparel manufacturing"
+      },
+      {
+        src: deepOneHero1,
+        title: "Garment Costing & Production View",
+        alt: "Garment costing screen in custom ERP software"
+      },
+      {
+        src: deepOneHero2,
+        title: "GST Invoicing & Delivery Challan",
+        alt: "GST tax invoice and delivery challan generated by Deep One ERP"
+      },
+      {
+        src: deepOneAdmin,
+        title: "ESHOP B2B Portal & Admin Panel",
+        alt: "ESHOP B2B wholesale portal catalogue with buyer-code login"
+      },
+      {
+        src: deepOneCover,
+        title: "Connected ERP & Wholesale Overview",
+        alt: "Real-time inventory and low-stock alerts in wholesale ordering portal"
+      }
+    ],
+    strategySteps: [
+      { title: "Raw Material Arrives", desc: "Inwards are logged against the supplier and feed directly into garment costing." },
+      { title: "Production Is Recorded", desc: "Piece-rate work is entered per karigar or jobber and earnings are calculated automatically." },
+      { title: "Garments Are Costed", desc: "Costing is saved in the General or Libas book and reused through smart suggestions from past entries." },
+      { title: "Buyers Order Online", desc: "Showroom buyers log in with their buyer code, see segmented pricing, and order from live stock." },
+      { title: "Stock Updates Instantly", desc: "Atomic stock deduction prevents two buyers from claiming the same last pieces." },
+      { title: "ERP Creates the Challan & Invoice", desc: "Each order becomes a delivery challan automatically, then a GST tax invoice for Deep Creation or Abaj Creation." },
+      { title: "Shared & Backed Up", desc: "PDF and Excel documents go out over WhatsApp and system data is archived automatically to Google Drive." }
+    ],
+    tools: [
+      "Python",
+      "Flask",
+      "Waitress",
+      "Node.js",
+      "Express.js",
+      "SQLite (WAL)",
+      "better-sqlite3",
+      "HTML5 / CSS3 / JS",
+      "ReportLab",
+      "OpenPyXL",
+      "Pillow & Multer",
+      "whatsapp-web.js",
+      "Google Drive API"
+    ],
+    testimonial: {
+      quote: "Working with KDN Creative Solutions has been a great experience. They understood our apparel manufacturing operations and developed a complete ERP system along with a B2B wholesale ordering portal. From labour management and garment costing to GST invoicing and inventory tracking, everything is now organised in one connected platform. The solution has made our daily operations much more streamlined and efficient. Highly appreciate their technical expertise and dedication.",
+      author: "Deep One Team",
+      role: "Apparel Manufacturing & Wholesale Client"
+    },
+    links: {
+      website: "",
+      instagram: "",
+      facebook: ""
+    },
+    cta: {
+      label: "Discuss Your ERP Project",
+      href: "/contact"
+    },
+    seo: {
+      title: "Apparel ERP & B2B Portal Development | KDN Creative",
+      description: "See how KDN built Deep One, a custom apparel ERP with piece-rate payroll, GST invoicing and a B2B wholesale ordering portal."
+    }
+  },
+  {
+    id: "invoice-flow-crm",
+    img: invoiceFlowCover,
+    title: "Invoice Flow CRM: AI Invoice Processing for Construction Businesses",
+    category: "CRM or ERP Development",
+    cat: "Construction & Accounts Payable · Australia",
+    location: "Australia",
+    industry: "Construction & Accounts Payable",
+    duration: "Custom AI CRM",
+    description: "Supplier invoices arrive in busy inboxes and get lost. We built an AI-powered platform that collects them from Gmail, reads them with Google Gemini, matches them to job sites and keeps accounts payable organised.",
+    services: [
+      "Gmail Invoice Automation",
+      "Gemini AI Data Extraction",
+      "ABN & GST Capture",
+      "Site-Wise Reporting",
+      "Human-in-the-Loop Review",
+      "SHA-256 Duplicate Detection",
+      "12 Construction Trades",
+      "Role-Based Access Control"
+    ],
+    challenge: "Construction businesses deal with a constant stream of supplier invoices and quotations across many trades, projects and email accounts. Documents arrive as PDF attachments or online links, details are typed in by hand, and invoices are hard to connect to the right site—causing delays, duplicate entries, missed payment follow-ups and poor visibility of costs per job.",
+    whatWeDid: "We designed Invoice Flow CRM with a human-in-the-loop workflow: background BullMQ workers sync connected Gmail mailboxes via Google OAuth 2.0, download PDFs and online invoice links, Google Gemini extracts supplier details, amounts, Australian ABN and GST, and the system matches each document to a construction job site and trade while flagging SHA-256 duplicates before staff approve it in the review queue.",
+    resultsText: "Invoice and quotation entry is automated, reducing manual data handling while matching documents to job sites for clear cost visibility per project. SHA-256 duplicate detection and the review queue prevent costly payment errors, while centralised records and CSV exports speed up bookkeeping.",
+    metrics: [
+      { val: "OAuth 2.0", label: "Multi-Gmail Automation", icon: MessageSquare },
+      { val: "Gemini AI", label: "ABN, GST & Line Extraction", icon: Sparkles },
+      { val: "12 Trades", label: "Site & Vendor Matching", icon: Building2 },
+      { val: "SHA-256", label: "Duplicate & Audit Control", icon: CheckCircle }
+    ],
+    samples: [
+      {
+        type: "Email & Document Ingestion",
+        title: "Multi-Gmail account integration via Google OAuth 2.0 with automatic attachment ingestion, online invoice link PDF fetching, and AI-assisted manual uploads.",
+        features: ["Multi-Gmail OAuth 2.0", "Auto Attachment Sync", "Online Link PDF Fetch", "AI Manual PDF Upload"],
+        tag: "INGESTION"
+      },
+      {
+        type: "AI Extraction & Matching",
+        title: "Google Gemini financial extraction capturing Australian ABN and GST, intelligent construction job site matching, and SHA-256 duplicate detection.",
+        features: ["Gemini AI Extraction", "ABN & GST Capture", "Job Site Matching", "SHA-256 Duplicate Check"],
+        tag: "AI EXTRACTION"
+      },
+      {
+        type: "Review, Control & Reporting",
+        title: "Human-in-the-loop review queue, tax invoice & quotation hub, payment status tracking, executive analytics, and site-wise CSV financial reports.",
+        features: ["Human Review Queue", "12 Construction Trades", "Site-Wise CSV Reports", "Role-Based Access"],
+        tag: "REPORTING & CONTROL"
+      }
+    ],
+    galleryCaption: "From inbox clutter to a clear view of every dollar spent per job.",
+    gallery: [
+      {
+        src: invoiceFlowHero,
+        title: "Executive Analytics Dashboard",
+        alt: "Invoice Flow CRM executive analytics dashboard for construction invoices"
+      },
+      {
+        src: invoiceFlowReview,
+        title: "AI Document Review Queue",
+        alt: "AI document review queue in accounts payable automation software"
+      },
+      {
+        src: invoiceFlowTax,
+        title: "Tax Invoice & Quotation Hub",
+        alt: "Centralised tax invoice and quotation management hub"
+      },
+      {
+        src: invoiceFlowReports,
+        title: "Site-Wise Financial Reports",
+        alt: "Site-wise financial report with CSV export for construction jobs"
+      },
+      {
+        src: invoiceFlowVendor,
+        title: "Vendor & Trade Management",
+        alt: "Vendor and trade categorisation across 12 construction trades"
+      },
+      {
+        src: invoiceFlowAccess,
+        title: "Role-Based Access & Mailbox Control",
+        alt: "Multi-Gmail mailbox integration settings in Invoice Flow CRM"
+      }
+    ],
+    strategySteps: [
+      { title: "Connect Mailboxes", desc: "Admins link multiple Gmail accounts securely through Google OAuth 2.0 with AES-encrypted token storage." },
+      { title: "Background Sync", desc: "Redis and BullMQ workers fetch new emails, PDF attachments, and online invoice links automatically." },
+      { title: "AI Extraction", desc: "Google Gemini reads each document and extracts supplier details, totals, Australian ABN, and GST." },
+      { title: "Smart Matching", desc: "The system links each document to a construction job site and trade category, and flags SHA-256 duplicates." },
+      { title: "Human Review", desc: "Accounts staff verify, edit, and approve extracted documents in the dedicated review queue." },
+      { title: "Track Payments", desc: "Statuses update across tax invoices and quotations as items move toward payment." },
+      { title: "Report & Export", desc: "Executive dashboards and CSV exports show spend by site, vendor, and trade." }
+    ],
+    tools: [
+      "React 19 & Vite",
+      "Redux Toolkit",
+      "Tailwind CSS & Radix UI",
+      "Recharts & Zod",
+      "Node.js & Express.js",
+      "Sequelize & MySQL",
+      "Redis & BullMQ",
+      "Google Gemini AI",
+      "Google Gmail API",
+      "pdf-parse",
+      "JWT & Google OAuth 2.0",
+      "AES & Helmet"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions delivered a smart and practical solution for managing our invoice processing and financial documents. The AI-powered CRM has simplified how we collect supplier invoices, extract financial information and organise documents across construction projects. The Gmail integration and automated reporting have made our workflow much more organised and easier to manage. The team understood our requirements well and turned them into a useful business solution.",
+      author: "Invoice Flow CRM Client",
+      role: "Construction & Accounts Payable"
+    },
+    links: {
+      website: "",
+      instagram: "",
+      facebook: ""
+    },
+    cta: {
+      label: "Discuss Your CRM Project",
+      href: "/contact"
+    },
+    seo: {
+      title: "AI Invoice Processing Software for Construction | KDN",
+      description: "Invoice Flow CRM by KDN automates Gmail invoice capture, Gemini AI data extraction and site-wise reporting for construction businesses."
+    }
+  },
+  {
+    id: "bharat-docs",
+    img: bharat,
+    title: "Bharat Documentation & Consultancy",
+    category: "Website Development & Digital Marketing",
+    categories: ["Website Development", "Digital Marketing"],
+    cat: "Indian Documentation & Consular Application Support · Australia",
+    location: "Australia (ACT, Victoria & Melbourne)",
+    industry: "Indian Documentation & Consular Application Support",
+    duration: "30 days launch period",
+    description: "Helping an Australia-wide Indian documentation service build trust online through a professional website, SEO-ready service pages and a social media launch for passport, OCI and PCC applicants.",
+    services: [
+      "Website Design & Development",
+      "Local SEO",
+      "AEO & Content Strategy",
+      "Social Media Marketing",
+      "Branding",
+      "UI/UX Design",
+      "Content Strategy",
+      "Performance Tracking"
+    ],
+    challenge: "Bharat Docs needed more than a brochure website. Indian passport, OCI and PCC applicants search with urgency and want clarity, trust and privacy before sharing personal documents. The business needed a credible online presence, clearly structured service pages and a content foundation that could rank for high-intent searches across Australia. Without a defined brand voice, SEO structure or social presence, it was hard to stand apart from generic agents and reach Indians living in Australia.",
+    whatWeDid: "KDN Creative Solutions designed and developed a clean, mobile-friendly website built around how applicants actually search, with dedicated pages for passport, OCI, PCC, attestation and visa support. We created an SEO and AEO content framework with direct-answer openers, FAQs and question-based headings, positioned Bharat Docs as an independent documentation service, and launched its Instagram profile with hook-based educational content and a consistent visual identity. The result is a trusted digital foundation to generate consultations and support long-term growth across Australia.",
+    resultsText: "The new digital presence gave Bharat Docs a stronger foundation to connect with the Indian community across Australia. A search-focused website, clear service journeys and consistent social media marketing helped turn online visibility into meaningful enquiries: 15+ Enquiries in Month One, 10K+ Reach in 90 Days, and 50+ Enquiries in 2 Months through targeted paid advertising.",
+    metrics: [
+      { val: "15+", label: "Enquiries in Our First Month", icon: MessageSquare },
+      { val: "10K+", label: "People Reached in 90 Days", icon: Users },
+      { val: "50+", label: "Enquiries via Paid Ads", icon: Target },
+      { val: "3X", label: "Growth in Brand Visibility", icon: TrendingUp }
+    ],
+    samples: [
+      {
+        type: "Website",
+        title: "Designed a professional, responsive website with clear service pages, trust signals and simple consultation enquiry paths for document applicants.",
+        features: ["Responsive Design", "SEO Optimised", "Clear Service Pages", "Enquiry Integration"],
+        tag: "WEB DEVELOPMENT"
+      },
+      {
+        type: "Social Media",
+        title: "Launched the brand's Instagram presence with educational, hook-based content on passports, OCI and PCC, backed by a branded profile and bio.",
+        features: ["Educational Content", "Branded Visuals, Post, Reels", "Profile Optimisation", "Ongoing Support"],
+        tag: "SOCIAL MEDIA"
+      },
+      {
+        type: "Marketing Strategy",
+        title: "Prepared a structured SEO and AEO content plan targeting passport, OCI and PCC searches across Australia.",
+        features: ["Keyword Research", "Blog Content Plan", "FAQ Content", "Lead Generation (Meta & Google Ads)"],
+        tag: "DIGITAL MARKETING"
+      }
+    ],
+    strategySteps: [
+      { title: "Service-Based SEO Foundation", desc: "Researched keywords for Indian passport, OCI and PCC services, then built a page structure targeting Australia-wide and ACT and Melbourne searches." },
+      { title: "AEO & Answer-Ready Content", desc: "Wrote direct-answer openers, quick-answer sections and question-based headings so content can surface in Google answers and AI search results." },
+      { title: "Trust-First Website Conversion", desc: "Added clear service explanations, prominent calls to action, WhatsApp and phone contact points and enquiry forms to turn visitors into consultations." },
+      { title: "Social Media Launch Strategy", desc: "Created an Instagram launch plan with educational reels, carousels and hook-led posts that answer common passport, OCI and PCC questions." },
+      { title: "Compliant Brand Messaging", desc: "Positioned the business as an independent private documentation service, with clear disclaimers and no guaranteed-approval or government-affiliation claims." },
+      { title: "Analytics & Performance Tracking", desc: "Recommended tracking for calls, WhatsApp clicks and form enquiries to measure lead sources and guide future optimisation." }
+    ],
+    tools: [
+      "Google Analytics 4",
+      "Google Search Console",
+      "Google Business Profile",
+      "Meta Business Suite",
+      "Instagram",
+      "WhatsApp Business",
+      "Canva",
+      "Figma",
+      "Meta Ads",
+      "Google Ads",
+      "Photoshop",
+      "Illustrator"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions helped us establish a strong digital presence with a professional website, SEO and effective marketing strategies. Their team understood our vision and delivered work that has helped us reach more people and generate enquiries. Great team to work with!",
+      author: "Bharat Docs",
+      role: "Client"
+    },
+    links: {
+      website: "https://bharatdocs.com.au/",
+      instagram: "https://instagram.com/bharatdocs",
+      facebook: ""
+    },
+    seo: {
+      title: "Bharat Docs Website & SEO Case Study | KDN Creative Solutions",
+      description: "See how KDN Creative Solutions built a website, SEO content and Instagram launch for Bharat Docs, an Indian documentation service in Australia."
+    }
+  },
+  {
+    id: "blaze-driving-school",
+    img: blaze,
+    title: "Blaze Driving School",
+    category: "Website Development & Digital Marketing",
+    categories: ["Website Development", "Digital Marketing"],
+    cat: "Driving School & Driver Education · Narre Warren, Melbourne, VIC",
+    location: "Narre Warren, Melbourne, VIC",
+    industry: "Driving School & Driver Education",
+    duration: "60-Day Local SEO Growth Project",
+    description: "Helping a Melbourne driving school attract more learner drivers through a conversion-focused website, local SEO strategy and a complete content rewrite built to rank for driving lessons in Melbourne.",
+    services: [
+      "Website Design & Development",
+      "Local SEO",
+      "Technical SEO",
+      "Content Strategy",
+      "Google Business Profile",
+      "Branding",
+      "UI/UX Design",
+      "Performance Tracking",
+      "Paid Advertising"
+    ],
+    challenge: "Melbourne's driving school market is highly competitive, and most learners choose from the first few Google results. Blaze Driving School needed a website that clearly explained its automatic lessons, VicRoads test preparation and overseas licence support while building local trust. Limited search visibility, unclear calls to action and generic service content made it hard to compete for high-intent searches like driving lessons Melbourne and automatic driving school near me.",
+    whatWeDid: "KDN Creative Solutions designed and developed a fast, mobile-first website focused on one goal: getting learners to call or book. We completed a local SEO audit and rewrote the homepage, service pages, FAQs and meta tags in natural Australian English, targeting Melbourne-wide searches. We also structured pages for beginner lessons, test preparation and overseas licence conversion, set up Google Tag Manager for tracking, and prepared a technical SEO and review strategy to strengthen long-term local rankings and enquiries.",
+    resultsText: "Blaze Driving School gained a stronger digital foundation to compete in Melbourne's driving education market, with a conversion-focused website, a Melbourne SEO foundation targeting automatic driving lessons and test preparation, and 3 key service journeys for beginner lessons, VicRoads test preparation and overseas licence support.",
+    metrics: [
+      { val: "10+", label: "Enquiries Within One Month", icon: MessageSquare },
+      { val: "10+", label: "Leads via Meta Ads (1 Month)", icon: Target },
+      { val: "100%", label: "Increase in Brand Visibility", icon: TrendingUp },
+      { val: "6K+", label: "Melbourne Audience Reached", icon: Users }
+    ],
+    samples: [
+      {
+        type: "Website",
+        title: "Designed a professional, responsive website with clear lesson pages, simple booking paths and fast mobile performance for learner drivers.",
+        features: ["Responsive Design", "SEO Optimized Content", "Fast Loading", "WhatsApp & Mail Integration"],
+        tag: "WEB DEVELOPMENT"
+      },
+      {
+        type: "Local SEO & Content",
+        title: "Rewrote website content and optimized service pages, FAQs and meta tags to target high-intent Melbourne driving lesson searches.",
+        features: ["Local SEO Audit", "Content Rewrite", "Meta Optimization", "FAQ Content & GBP Optimized"],
+        tag: "LOCAL SEO"
+      },
+      {
+        type: "Marketing Strategy",
+        title: "Prepared a structured growth plan covering local SEO, Google Business Profile, reviews and conversion tracking.",
+        features: ["Keyword Strategy", "Review Strategy", "Lead Generation (Meta & Google Ads)", "Performance Tracking"],
+        tag: "DIGITAL MARKETING"
+      }
+    ],
+    strategySteps: [
+      { title: "Melbourne-Wide SEO Foundation", desc: "Researched keywords for driving lessons, automatic lessons and test preparation, targeting Melbourne as a whole rather than competing suburb by suburb." },
+      { title: "Service Page Architecture", desc: "Built dedicated pages for beginner lessons, VicRoads test preparation and overseas licence conversion so each service can rank for its own searches." },
+      { title: "Conversion-Focused Booking Journey", desc: "Designed prominent call and book buttons, simple enquiry forms and mobile-friendly layouts to turn local searchers into booked lessons." },
+      { title: "Technical SEO & Structured Data", desc: "Prepared a technical SEO checklist covering page speed, internal linking, breadcrumbs and local business schema recommendations." },
+      { title: "Trust & Review Strategy", desc: "Recommended a Google review campaign, FAQs and clear service information to build credibility with learners and parents." },
+      { title: "Analytics & Performance Tracking", desc: "Set up Google Tag Manager and recommended tracking for calls, bookings and form enquiries to guide ongoing optimisation." }
+    ],
+    tools: [
+      "Google Tag Manager",
+      "Google Analytics 4",
+      "Google Search Console",
+      "Google Business Profile",
+      "Canva",
+      "Figma",
+      "Google Ads Manager",
+      "Meta Ads",
+      "Meta Business Suite",
+      "Photoshop",
+      "Illustrator"
+    ],
+    testimonial: {
+      quote: "KDN Creative Solutions did an excellent job bringing our online presence to life. They understood our vision and created a modern, professional website that represents our driving school perfectly. From website design and development to SEO and digital strategy, the entire process was smooth and professional. We really appreciate their attention to detail, creativity and commitment to helping our business grow. Highly recommended!",
+      author: "Blaze Driving School",
+      role: "Client"
+    },
+    links: {
+      website: "https://blazedrivingschool.com.au/",
+      instagram: "",
+      facebook: ""
+    },
+    seo: {
+      title: "Blaze Driving School Website & Local SEO | KDN Creative",
+      description: "See how KDN Creative Solutions built a website and local SEO strategy for Blaze Driving School to win more learner drivers across Melbourne."
+    }
+  },
   {
     id: "aht-homes",
     img: aht,
     title: "AHT Homes",
-    category: "Construction & Custom Home Building",
+    category: "Website Development & Digital Marketing",
+    categories: ["Website Development", "Digital Marketing"],
     cat: "Construction & Custom Home Building · Sydney, NSW, Australia",
     location: "Sydney, NSW, Australia",
     industry: "Custom Home Builder",
@@ -225,7 +716,7 @@ const items = [
     id: "patel-traders",
     img: pateltraders,
     title: "Patel Traders",
-    category: "Website Development & Digital Marketing",
+    category: "E-commerce",
     cat: "Educational Supplies & Trading · Gujarat, India",
     location: "Gujarat, India",
     industry: "Educational Supplies & Trading",
@@ -292,7 +783,8 @@ const items = [
     id: "astrorudrax",
     img: astrorudrax,
     title: "Astrorudrax",
-    category: "Wellness & Spiritual Services",
+    category: "Website Development & Digital Marketing",
+    categories: ["Website Development", "Digital Marketing"],
     cat: "Wellness & Spiritual Services · Australia",
     location: "Australia",
     industry: "Wellness & Spiritual Services",
@@ -353,7 +845,8 @@ const items = [
     id: "act-roadside-mechanics",
     img: act,
     title: "ACT Roadside Mechanics",
-    category: "Automotive & Local Services",
+    category: "Website Development & Digital Marketing",
+    categories: ["Website Development", "Digital Marketing"],
     cat: "Mobile Mechanic & Roadside Assistance · Canberra, ACT, Australia",
     location: "Canberra, ACT, Australia",
     industry: "Mobile Mechanic & Roadside Assistance",
@@ -419,7 +912,8 @@ const items = [
     id: "kaya-driving-school",
     img: kaya,
     title: "KAYA Driving School",
-    category: "Automotive & Local Services",
+    category: "Website Development & Digital Marketing",
+    categories: ["Website Development", "Digital Marketing"],
     cat: "Driving School & Driver Education · Canberra, Australia",
     location: "Canberra, Australia",
     industry: "Driving School & Driver Education",
@@ -483,7 +977,7 @@ const items = [
     id: "samvaad-care",
     img: samvadcare,
     title: "Samvaad Care",
-    category: "Healthcare & Mental Wellness",
+    category: "Digital Marketing",
     cat: "Mental Health & Wellness · India",
     location: "India",
     industry: "Mental Health & Wellness",
@@ -548,7 +1042,7 @@ const items = [
     id: "jims-flooring",
     img: jims,
     title: "Jim's Flooring",
-    category: "Home Improvement & Flooring",
+    category: "Website Development",
     cat: "Flooring & Home Improvement · Australia",
     location: "Australia",
     industry: "Flooring & Home Improvement",
@@ -610,7 +1104,7 @@ const items = [
     id: "kiddos-style",
     img: kiddos,
     title: "Kiddos Style",
-    category: "Fashion & Retail",
+    category: "Digital Marketing",
     cat: "Kids Fashion & Retail · Gujarat, India",
     location: "Gujarat, India",
     industry: "Kids Fashion & Retail",
@@ -670,7 +1164,7 @@ const items = [
     id: "sujala-patel",
     img: sapatel,
     title: "S A Patel",
-    category: "Website Development & Digital Marketing",
+    category: "Website Development",
     cat: "Personal Brand & Professional Services · India",
     location: "India",
     industry: "Personal Brand & Professional Services",
@@ -731,7 +1225,7 @@ const items = [
     id: "dr-dhruva",
     img: dapatel,
     title: "Dr. Dhruva Patel",
-    category: "Website Development & Digital Marketing",
+    category: "Website Development",
     cat: "Healthcare & Medical · India",
     location: "India",
     industry: "Healthcare & Medical",
@@ -788,7 +1282,7 @@ const items = [
     id: "fitknee",
     img: fitbee,
     title: "Fit Knee",
-    category: "Website Development & Digital Marketing",
+    category: "Website Development",
     cat: "Fitness / Healthcare · India",
     location: "India",
     industry: "Fitness / Healthcare",
@@ -832,7 +1326,7 @@ const items = [
     id: "school-kdncreative",
     img: school,
     title: "School Website",
-    category: "Website Development & Digital Marketing",
+    category: "Website Development",
     cat: "Education · India",
     location: "India",
     industry: "Education",
@@ -883,20 +1377,42 @@ const items = [
   },
 ];
 
+const projectOrder = [
+  "invoice-flow-crm",
+  "aht-homes",
+  "blaze-driving-school",
+  "deep-one",
+  "bharat-docs",
+  "act-roadside-mechanics",
+  "kaya-driving-school",
+  "samvaad-care",
+  "astrorudrax",
+  "jims-flooring",
+  "kiddos-style",
+  "patel-traders",
+];
+
+const items = [...rawItems].sort((a, b) => {
+  const indexA = projectOrder.indexOf(a.id);
+  const indexB = projectOrder.indexOf(b.id);
+  if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+  if (indexA !== -1) return -1;
+  if (indexB !== -1) return 1;
+  return 0;
+});
+
 const filterTags = [
   "All",
-  "Website Development & Digital Marketing",
-  "Home Improvement & Flooring",
-  "Automotive & Local Services",
-  "Healthcare & Mental Wellness",
-  "Fashion & Retail",
-  "Wellness & Spiritual Services",
-  "Construction & Custom Home Building"
+  "Digital Marketing",
+  "Website Development",
+  "CRM or ERP Development",
+  "E-commerce"
 ];
 
 function Portfolio() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState<typeof items[number] | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string; alt: string } | null>(null);
 
   // Sync state with hash on mount/hashchange
   useEffect(() => {
@@ -920,6 +1436,18 @@ function Portfolio() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
+  // Sync document title and meta description with selected project
+  useEffect(() => {
+    const defaultTitle = "Portfolio — KDN Creative Solutions";
+    const defaultDesc = "Selected work from KDN Creative Solutions — websites, brands, and marketing campaigns for ambitious businesses.";
+    const seo = (selectedProject as { seo?: { title: string; description: string } } | null)?.seo;
+    document.title = seo?.title ?? (selectedProject ? `${selectedProject.title} — Portfolio | KDN Creative Solutions` : defaultTitle);
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", seo?.description ?? defaultDesc);
+    }
+  }, [selectedProject]);
+
   const openProject = (project: typeof items[number]) => {
     window.location.hash = `project-${project.id}`;
     setSelectedProject(project);
@@ -933,7 +1461,8 @@ function Portfolio() {
 
   const filteredItems = items.filter((item) => {
     if (activeFilter === "All") return true;
-    return item.category === activeFilter;
+    const itemCategories = "categories" in item && Array.isArray(item.categories) ? item.categories : [item.category];
+    return itemCategories.includes(activeFilter);
   });
 
   // Take up to 5 related projects excluding the selected one
@@ -1039,6 +1568,15 @@ function Portfolio() {
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   )}
+                  {"cta" in selectedProject && selectedProject.cta && (
+                    <a
+                      href={selectedProject.cta.href}
+                      className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-hover cursor-pointer shadow-sm hover:shadow-md transition-colors"
+                    >
+                      {selectedProject.cta.label}
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  )}
                 </div>
               </FadeIn>
 
@@ -1138,6 +1676,8 @@ function Portfolio() {
                 const config = getSampleConfig(sample.type, sample.title);
                 const IconComponent = config.icon;
                 const TagIconComponent = config.tagIcon;
+                const features = ("features" in sample && Array.isArray(sample.features)) ? sample.features : config.features;
+                const tagLabel = ("tag" in sample && typeof sample.tag === "string") ? sample.tag : config.tag;
 
                 return (
                   <FadeIn key={index}>
@@ -1160,7 +1700,7 @@ function Portfolio() {
 
                         {/* Checklist items */}
                         <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-5 pt-5 border-t border-slate-100">
-                          {config.features.map((feat) => (
+                          {features.map((feat) => (
                             <div key={feat} className="flex items-center gap-1.5 text-xs text-ink-soft">
                               <CheckCircle className={`h-3.5 w-3.5 shrink-0 ${config.color === "purple" ? "text-purple-600" :
                                   config.color === "orange" ? "text-orange-600" :
@@ -1179,7 +1719,7 @@ function Portfolio() {
                       <div className="mt-6 flex">
                         <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider ${config.tagBg}`}>
                           <TagIconComponent className="h-3.5 w-3.5" />
-                          {config.tag}
+                          {tagLabel}
                         </span>
                       </div>
                     </div>
@@ -1188,6 +1728,54 @@ function Portfolio() {
               })}
             </FadeInStagger>
           </section>
+
+          {/* Dashboard & Product Showcase (Multi-Image Gallery) */}
+          {"gallery" in selectedProject && Array.isArray(selectedProject.gallery) && selectedProject.gallery.length > 0 && (
+            <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-8">
+              <FadeIn>
+                <div className="max-w-3xl">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand">
+                    <LayoutGrid className="h-4 w-4" /> Product Showcase
+                  </div>
+                  <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                    Dashboard &amp; Screens
+                  </h2>
+                  {"galleryCaption" in selectedProject && selectedProject.galleryCaption && (
+                    <p className="mt-4 text-ink-soft text-sm sm:text-base leading-relaxed">
+                      {selectedProject.galleryCaption}
+                    </p>
+                  )}
+                </div>
+              </FadeIn>
+
+              <FadeInStagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-10">
+                {selectedProject.gallery.map((shot, idx) => (
+                  <FadeIn key={idx} className="min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxImage(shot)}
+                      className="group text-left w-full min-w-0 overflow-hidden rounded-3xl border bg-white p-3 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-md cursor-pointer"
+                    >
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-50">
+                        <img
+                          src={shot.src}
+                          alt={shot.alt}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="px-2 pt-3 pb-1 flex items-center justify-between gap-2 min-w-0">
+                        <p className="font-display text-sm font-bold text-ink truncate group-hover:text-brand transition-colors">
+                          {shot.title}
+                        </p>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-soft group-hover:text-brand transition-colors" />
+                      </div>
+                    </button>
+                  </FadeIn>
+                ))}
+              </FadeInStagger>
+            </section>
+          )}
 
           {/* Strategy Highlights & Client Testimonials Column Block */}
           <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-8">
@@ -1253,11 +1841,11 @@ function Portfolio() {
           {/* More Projects Section */}
           <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8 border-t pt-16">
             <FadeIn>
-              <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center justify-between gap-4 mb-8">
                 <h3 className="font-display text-2xl font-bold text-ink">More Projects You Might Like</h3>
                 <button
                   onClick={closeProject}
-                  className="text-xs font-bold text-brand hover:text-brand-hover flex items-center gap-1 transition-colors"
+                  className="text-xs font-bold text-brand hover:text-brand-hover flex items-center gap-1 transition-colors shrink-0 whitespace-nowrap cursor-pointer"
                 >
                   View all projects <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
@@ -1266,10 +1854,10 @@ function Portfolio() {
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {relatedProjects.map((p, index) => (
-                <FadeIn key={p.id} delay={index * 0.05}>
+                <FadeIn key={p.id} delay={index * 0.05} className="min-w-0">
                   <button
                     onClick={() => openProject(p)}
-                    className="group block text-left bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-soft transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer w-full"
+                    className="group block text-left bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-soft transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer w-full min-w-0"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
                       <img
@@ -1278,7 +1866,7 @@ function Portfolio() {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <div className="p-4 space-y-1">
+                    <div className="p-4 space-y-1 min-w-0">
                       <h4 className="font-display text-sm font-bold text-ink truncate group-hover:text-brand transition-colors">
                         {p.title}
                       </h4>
@@ -1449,6 +2037,35 @@ function Portfolio() {
             </div>
           </section>
         </>
+      )}
+
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/85 backdrop-blur-sm p-4 sm:p-8"
+          onClick={() => setLightboxImage(null)}
+        >
+          <div
+            className="relative max-w-5xl w-full rounded-3xl bg-white p-3 sm:p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label="Close preview"
+              onClick={() => setLightboxImage(null)}
+              className="absolute -top-3 -right-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-ink text-white shadow-md hover:bg-brand transition-colors cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <img
+              src={lightboxImage.src}
+              alt={lightboxImage.alt}
+              className="w-full max-h-[78vh] object-contain rounded-2xl bg-slate-50"
+            />
+            <p className="mt-3 px-2 font-display text-sm font-bold text-ink">
+              {lightboxImage.title}
+            </p>
+          </div>
+        </div>
       )}
     </div>
   );

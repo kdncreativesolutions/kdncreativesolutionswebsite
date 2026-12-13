@@ -49,6 +49,10 @@ import fitbee from "@/assets/fitbee.jpeg";
 import kiddos from "@/assets/kiddos.jpeg";
 import jims from "@/assets/jims.png";
 import aht from "@/assets/aht.png";
+import bharat from "@/assets/bharat.jpg";
+import blaze from "@/assets/blaze.jpg";
+import deepOneCover from "@/assets/Deep images/Deep one crm cover page.jpg";
+import invoiceFlowCover from "@/assets/Invoice Flow crm/Invoice Flow crm cover page.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -148,21 +152,15 @@ const processSteps = [
 ] as const;
 
 const portfolio = [
-  { id: "astrorudrax", img: astrorudrax, title: "Astrorudrax", cat: "Wellness & Spiritual Services", tag: "Spiritual Wellness" },
-  { id: "aht-homes", img: aht, title: "AHT Homes", cat: "Construction & Custom Home Building", tag: "Home Builder" },
-  { id: "kaya-driving-school", img: kaya, title: "KAYA Driving School", cat: "Automotive & Local Services", tag: "Education" },
-  { id: "act-roadside-mechanics", img: act, title: "ACT Roadside Mechanics", cat: "Automotive & Local Services", tag: "Automotive" },
-  { id: "samvaad-care", img: samvadcare, title: "Samvaad Care", cat: "Healthcare & Mental Wellness", tag: "Tele-Wellness" },
-  { id: "jims-flooring", img: jims, title: "Jim's Flooring", cat: "Home Improvement & Flooring", tag: "Flooring" },
-  // { id: "kiddos-style", img: kiddos, title: "Kiddos Style", cat: "Fashion & Retail", tag: "Kids Retail" },
-  // { id: "dr-dhruva", img: dapatel, title: "Dr. Dhruva Patel", cat: "Website Development & Digital Marketing", tag: "Healthcare" },
-  // { id: "fitknee", img: fitbee, title: "Fit Knee", cat: "Website Development & Digital Marketing", tag: "Fitness" },
-  // { id: "school-kdncreative", img: school, title: "School Website", cat: "Website Development & Digital Marketing", tag: "Education" },
-  // { id: "sujala-patel", img: sapatel, title: "S A Patel", cat: "Website Development & Digital Marketing", tag: "Personal Brand" },
-  // { id: "patel-traders", img: pateltraders, title: "Patel Traders", cat: "Website Development & Digital Marketing", tag: "Trading" },
+  { id: "aht-homes", img: aht, title: "AHT Homes", cat: "Website Development", cats: ["Website Development", "Digital Marketing"], tag: "Home Builder" },
+  { id: "act-roadside-mechanics", img: act, title: "ACT Roadside Mechanics", cat: "Website Development", cats: ["Website Development", "Digital Marketing"], tag: "Automotive" },
+  { id: "bharat-docs", img: bharat, title: "Bharat Documentation & Consultancy", cat: "Website Development", cats: ["Website Development", "Digital Marketing"], tag: "Documentation" },
+  { id: "blaze-driving-school", img: blaze, title: "Blaze Driving School", cat: "Website Development", cats: ["Website Development", "Digital Marketing"], tag: "Driving School" },
+  { id: "invoice-flow-crm", img: invoiceFlowCover, title: "Invoice Flow CRM", cat: "CRM or ERP Development", tag: "AI-Powered CRM" },
+  { id: "deep-one", img: deepOneCover, title: "Deep One", cat: "CRM or ERP Development", tag: "Custom ERP & B2B" },
 ] as const;
 
-const categories = ["All", "Healthcare & Mental Wellness", "Automotive & Local Services", "Home Improvement & Flooring", "Wellness & Spiritual Services", "Construction & Custom Home Building"] as const;
+const categories = ["All", "Digital Marketing", "Website Development", "CRM or ERP Development"] as const;
 
 const stats = [
   { n: 25, suffix: "+", label: "Projects Delivered" },
@@ -225,6 +223,10 @@ const faqs = [
 ] as const;
 
 const logos = [
+  "Deep One",
+  "Invoice Flow CRM",
+  "Bharat Documentation & Consultancy",
+  "Blaze Driving School",
   "AHT Homes",
   "AstroRudrax",
   "Samvaad Care",
@@ -540,7 +542,14 @@ function WhyUs() {
 
 function Portfolio() {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
-  const filtered = cat === "All" ? portfolio : portfolio.filter((p) => p.cat === cat);
+  const filtered =
+    cat === "All"
+      ? portfolio
+      : portfolio.filter((p) =>
+          "cats" in p && Array.isArray(p.cats)
+            ? (p.cats as readonly string[]).includes(cat)
+            : p.cat === cat
+        );
 
   return (
     <section className="bg-surface-muted py-16 sm:py-20">

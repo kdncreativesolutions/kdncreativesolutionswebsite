@@ -15,8 +15,9 @@ import {
   Award
 } from "lucide-react";
 import about from "@/assets/about.png";
-import neerImage from "@/assets/Neer.png";
+import neerImage from "@/assets/Neer.jpeg";
 import krushilImage from "@/assets/Krushil.jpeg";
+import dhruvImage from "@/assets/Dhruv.png";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -183,7 +184,7 @@ function About() {
             </div>
           </FadeIn>
           
-          <FadeInStagger className="mt-14 grid gap-8 max-w-4xl mx-auto md:grid-cols-2">
+          <FadeInStagger className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 name: "Krushil Patel",
@@ -196,6 +197,12 @@ function About() {
                 role: "Chief Executive Officer (CEO) & Marketing Expert",
                 bio: "Neer Patel is the Chief Executive Officer (CEO) of KDN Creative Solutions, leading the company's vision, innovation, and growth. With expertise in digital marketing, performance advertising, website development, SEO, and brand strategy, he helps businesses build a strong digital presence and achieve measurable results through data-driven solutions.",
                 image: neerImage
+              },
+              {
+                name: "Dhruv Patel",
+                role: "Co-Founder & Creative Director",
+                bio: "Dhruv Patel is the Co-Founder and Creative Director of KDN Creative Solutions, leading creative strategy and digital execution. With expertise in graphic design, video production, website design, and branding, he transforms ideas into engaging digital experiences. He also contributes to business development, client relationships, sales strategy, and Meta Ads management, helping businesses strengthen their brand presence, connect with their audiences, and achieve meaningful growth.",
+                image: dhruvImage
               },
             ].map((member) => (
               <FadeIn key={member.name}>
