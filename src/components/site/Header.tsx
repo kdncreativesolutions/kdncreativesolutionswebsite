@@ -5,6 +5,7 @@ import logoBlack from "../../assets/logo-black.png";
 
 const NAV = [
   { to: "/", label: "Home" },
+  { to: "/blog", label: "Blog" },
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Our Work" },
   { to: "/about", label: "About" },
