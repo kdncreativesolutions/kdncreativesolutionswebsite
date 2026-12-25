@@ -776,7 +776,7 @@ export function AnnotatedIllustration({ visual }: { visual: TutorialVisual }) {
         </span>
       </div>
 
-      {/* White background canvas per KDN Annotation System */}
+      {/* White background canvas */}
       <div className="rounded-2xl border border-neutral-100 bg-white p-2 sm:p-4">
         {renderScene()}
       </div>
@@ -793,20 +793,6 @@ export function AnnotatedIllustration({ visual }: { visual: TutorialVisual }) {
           </div>
         ))}
       </div>
-
-      {/* Required caption per KDN Visual & Screenshot Design Guidelines */}
-      <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100 pt-3 text-[11px] text-neutral-500">
-        <span className="font-medium">{visual.caption}</span>
-        <span>
-          Annotations in KDN Royal Purple{" "}
-          <span
-            className="font-mono font-semibold"
-            style={{ color: KDN_BRAND_PURPLE }}
-          >
-            #5E17EB
-          </span>
-        </span>
-      </figcaption>
     </figure>
   );
 }

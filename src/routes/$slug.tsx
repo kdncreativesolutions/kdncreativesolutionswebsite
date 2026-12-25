@@ -638,14 +638,14 @@ function TutorialGuidePage() {
               </section>
             )}
 
-            {/* FAQ Section (People Also Ask) */}
+            {/* FAQ Section */}
             <section id="faq" className="mt-10 scroll-mt-28">
               <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-soft sm:p-8">
                 <span className="inline-flex items-center rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#5E17EB]">
                   Frequently Asked Questions
                 </span>
                 <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink">
-                  Common questions (People Also Ask)
+                  Common questions
                 </h2>
                 <Accordion
                   type="multiple"

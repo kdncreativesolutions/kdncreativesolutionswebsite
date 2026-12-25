@@ -28,7 +28,6 @@ export interface TutorialVisual {
   variant: IllustrationVariant;
   layout: "desktop" | "mobile-comparison";
   platformName: string;
-  caption: string;
   annotations: IllustrationAnnotation[];
 }
 
@@ -84,8 +83,6 @@ export interface TutorialGuide {
 export const SITE_URL = "https://kdncreativesolutions.com";
 export const KDN_BRAND_PURPLE = "#5E17EB";
 export const LAST_VERIFIED = "December 2026";
-export const ILLUSTRATION_LABEL =
-  "Instructional Illustration (UI may vary by app version/region)";
 
 export const TUTORIAL_CATEGORIES: Array<"All" | TutorialCategory> = [
   "All",

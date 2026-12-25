@@ -1,8 +1,4 @@
-import {
-  ILLUSTRATION_LABEL,
-  LAST_VERIFIED,
-  type TutorialGuide,
-} from "./tutorials.types";
+import { LAST_VERIFIED, type TutorialGuide } from "./tutorials.types";
 
 export const META_TUTORIALS: TutorialGuide[] = [
   {
@@ -36,7 +32,6 @@ export const META_TUTORIALS: TutorialGuide[] = [
       variant: "ig-switch-professional",
       layout: "mobile-comparison",
       platformName: "Instagram",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Tap the menu icon (≡) on your profile screen." },
         { number: 2, label: "Scroll to For professionals → Account type and tools." },
@@ -187,7 +182,6 @@ export const META_TUTORIALS: TutorialGuide[] = [
       variant: "fb-create-page",
       layout: "desktop",
       platformName: "Facebook",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Click Pages in the left navigation bar on Facebook." },
         { number: 2, label: "Click the blue Create new Page button." },
@@ -320,7 +314,6 @@ export const META_TUTORIALS: TutorialGuide[] = [
       variant: "meta-portfolio-setup",
       layout: "desktop",
       platformName: "Meta Business Suite",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Go to business.facebook.com and open the portfolio selector." },
         { number: 2, label: "Click Create a business portfolio." },
@@ -436,7 +429,6 @@ export const META_TUTORIALS: TutorialGuide[] = [
       variant: "meta-connect-ig-fb",
       layout: "desktop",
       platformName: "Facebook Page Settings",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Open your Facebook Page → Settings → Linked accounts." },
         { number: 2, label: "Select Instagram and click Connect account." },
@@ -551,7 +543,6 @@ export const META_TUTORIALS: TutorialGuide[] = [
       variant: "meta-partner-access",
       layout: "desktop",
       platformName: "Meta Business Settings",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Go to Business Settings → Users → Partners → Add." },
         { number: 2, label: "Paste your agency's Partner Business ID and click Next." },
@@ -668,7 +659,6 @@ export const META_TUTORIALS: TutorialGuide[] = [
       variant: "meta-ads-billing",
       layout: "desktop",
       platformName: "Meta Billing & Payments",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "In Business Settings, open Accounts → Ad accounts → Add." },
         { number: 2, label: "Choose Create a new ad account and verify Currency & Time Zone." },
@@ -784,7 +774,6 @@ export const META_TUTORIALS: TutorialGuide[] = [
       variant: "meta-first-ad",
       layout: "desktop",
       platformName: "Meta Ads Manager",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Click the green + Create button inside Ads Manager." },
         { number: 2, label: "Pick one clear Campaign Objective (e.g., Leads or Engagement)." },

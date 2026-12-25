@@ -1,8 +1,4 @@
-import {
-  ILLUSTRATION_LABEL,
-  LAST_VERIFIED,
-  type TutorialGuide,
-} from "./tutorials.types";
+import { LAST_VERIFIED, type TutorialGuide } from "./tutorials.types";
 
 export const LOCAL_AND_WHATSAPP_TUTORIALS: TutorialGuide[] = [
   {
@@ -36,7 +32,6 @@ export const LOCAL_AND_WHATSAPP_TUTORIALS: TutorialGuide[] = [
       variant: "gbp-create-verify",
       layout: "desktop",
       platformName: "Google Business Profile",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Visit business.google.com and click Manage now." },
         { number: 2, label: "Enter your exact Business Name and pick your Primary Category." },
@@ -167,7 +162,6 @@ export const LOCAL_AND_WHATSAPP_TUTORIALS: TutorialGuide[] = [
       variant: "gbp-user-access",
       layout: "desktop",
       platformName: "Google Search GBP Panel",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Click the three-dot menu (⋮) on your Google Business panel." },
         { number: 2, label: "Select Business Profile settings → People and access." },
@@ -282,7 +276,6 @@ export const LOCAL_AND_WHATSAPP_TUTORIALS: TutorialGuide[] = [
       variant: "wa-business-setup",
       layout: "mobile-comparison",
       platformName: "WhatsApp Business",
-      caption: ILLUSTRATION_LABEL,
       annotations: [
         { number: 1, label: "Open Tools (bottom bar) or Business tools in Settings." },
         { number: 2, label: "Complete Business profile (logo, hours, address, website)." },
